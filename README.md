@@ -14,7 +14,7 @@ npm run lint     # incluye la regla de dependencias entre capas
 
 ## Publicación
 
-La web está en GitHub Pages: https://rolfymontufar.github.io/samsung-deals-uk/
+La web está en GitHub Pages: https://rolfymontufar.github.io/uk-phone-deals/
 
 `.github/workflows/deploy.yml` hace el scraping cada día a las 06:00 UTC, guarda el `deals.json` nuevo en el repo, construye la web y la publica. También publica en cada push a `main` (sin scraping) y se puede lanzar a mano desde la pestaña Actions. El historial de precios de esa ejecución diaria vive en la caché de Actions, no en el repo, y cada ejecución sube además una copia descargable (artifact `prices-db`, 90 días). Para traerlo a tu ordenador:
 

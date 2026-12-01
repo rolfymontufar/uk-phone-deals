@@ -10,7 +10,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SqlitePriceHistory } from '../storage/SqlitePriceHistory'
 
-const REPO = 'rolfymontufar/samsung-deals-uk'
+const REPO = 'rolfymontufar/uk-phone-deals'
 const ARTIFACT = 'prices-db'
 const historyPath = fileURLToPath(new URL('../../../data/prices.db', import.meta.url))
 
