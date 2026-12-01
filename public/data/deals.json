@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-01T14:56:30.379Z",
+  "generatedAt": "2026-12-01T15:13:04.494Z",
   "sources": [
     {
       "id": "samsung-uk",
       "name": "Samsung UK",
       "ok": true,
-      "fetchedAt": "2026-12-01T14:54:45.272Z",
+      "fetchedAt": "2026-12-01T15:11:19.485Z",
       "offerCount": 13
     },
     {
       "id": "samsung-renewed",
       "name": "Samsung Certified Re-Newed",
       "ok": true,
-      "fetchedAt": "2026-12-01T14:55:09.174Z",
+      "fetchedAt": "2026-12-01T15:11:43.055Z",
       "offerCount": 7
     },
     {
       "id": "google-store",
       "name": "Google Store UK",
       "ok": true,
-      "fetchedAt": "2026-12-01T14:55:24.532Z",
+      "fetchedAt": "2026-12-01T15:11:58.414Z",
       "offerCount": 19
     },
     {
       "id": "pricespy",
       "name": "PriceSpy UK",
       "ok": true,
-      "fetchedAt": "2026-12-01T14:56:30.379Z",
+      "fetchedAt": "2026-12-01T15:13:04.493Z",
       "offerCount": 324
     }
   ],
@@ -44,7 +44,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 512GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:37.515Z",
+      "scrapedAt": "2026-12-01T15:11:12.405Z",
       "promotions": [
         {
           "kind": "payment",
@@ -77,7 +77,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-black-512gb-certified-re-newed-sm5s942bzkheub/",
       "title": "Galaxy S26 512GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-01T14:55:09.174Z",
+      "scrapedAt": "2026-12-01T15:11:43.055Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s942bzkheub/gallery/uk-galaxy-s26-s942-606194-sm5s942bzkheub-thumb-554576012",
@@ -97,7 +97,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 256GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:37.515Z",
+      "scrapedAt": "2026-12-01T15:11:12.405Z",
       "promotions": [
         {
           "kind": "payment",
@@ -130,7 +130,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-black-256gb-certified-re-newed-sm5s942bzkgeub/",
       "title": "Galaxy S26 256GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-01T14:55:09.174Z",
+      "scrapedAt": "2026-12-01T15:11:43.055Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s942bzkgeub/gallery/uk-galaxy-s26-s942-606194-sm5s942bzkgeub-thumb-554575992",
@@ -138,23 +138,21 @@
       }
     },
     {
-      "id": "pricespy-1751-B0G53V7XKF",
+      "id": "pricespy-1751-B0GPDRTBFQ",
       "phone": {
         "model": "s26",
         "storageGb": 256
       },
       "retailer": "Amazon.co.uk",
       "condition": "new",
-      "price": 619,
+      "price": 635,
       "inStock": true,
-      "url": "https://www.amazon.co.uk/dp/B0G53V7XKF",
-      "title": "Samsung Galaxy S26 AI Phone, Customised AP Processor, 50 MP Camera, 12 GB Memory, 256 GB Storage, 4300 mAh Battery, Galaxy AI, Cobalt Violet, 3 Year Extended Warranty (UK Version)",
+      "url": "https://www.amazon.co.uk/dp/B0GPDRTBFQ",
+      "title": "Samsung Galaxy S26 5G (UK Version) SM-S942B 256GB Storage 12GB RAM Android 16 Factory Unlocked Smartphone (Black)",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": [],
-      "seller": "Amazon",
-      "availabilityNote": "Usually dispatched within 1 to 2 months",
-      "checkedAt": "2026-12-01T14:56:40.886Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-1751-B0G53WHQFW",
@@ -169,7 +167,7 @@
       "url": "https://www.amazon.co.uk/dp/B0G53WHQFW",
       "title": "Samsung Galaxy S26 AI Phone, Customised AP Processor, 50 MP Camera, 12 GB Memory, 256 GB Storage, 4300 mAh Battery, Galaxy AI, Sky Blue, 3 Year Extended Warranty (UK Version)",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": []
     },
     {
@@ -185,7 +183,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/110370?client_id=1551",
       "title": "Samsung Galaxy S26 256GB Smartphone in Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": []
     },
     {
@@ -201,7 +199,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/110370?client_id=1551",
       "title": "Samsung Galaxy S26 256GB Smartphone in Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": []
     },
     {
@@ -217,7 +215,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S942BZKGEUB?client_id=1551",
       "title": "Samsung Galaxy S26 5G 6.3\" Full HD+ Dynamic AMOLED 2X Exynos 2600 12GB RAM 256GB Storage Dual-SIM Android Smartphone - Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": []
     },
     {
@@ -233,7 +231,7 @@
       "url": "https://www.argos.co.uk/product/7953576",
       "title": "SIM Free Samsung Galaxy S26 5G 256GB AI Phone Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": []
     },
     {
@@ -249,7 +247,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/18963/offer/141138569?client_id=1551",
       "title": "Galaxy S26 256GB Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": []
     },
     {
@@ -265,7 +263,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X1KQG?client_id=1551",
       "title": "Samsung Galaxy S26 256Gb With Galaxy Ai Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:36.269Z",
+      "scrapedAt": "2026-12-01T15:12:10.480Z",
       "promotions": []
     },
     {
@@ -282,7 +280,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26+ 512GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:37.515Z",
+      "scrapedAt": "2026-12-01T15:11:12.405Z",
       "promotions": [
         {
           "kind": "payment",
@@ -315,7 +313,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-plus-cobalt-violet-512gb-certified-re-newed-sm5s947bzvgeub/",
       "title": "Galaxy S26+ 512GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-01T14:55:09.174Z",
+      "scrapedAt": "2026-12-01T15:11:43.055Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s947bzvgeub/gallery/uk-galaxy-s26-plus-s947-sm5s947bzvgeub-thumb-554575271",
@@ -336,7 +334,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26+ 256GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:37.515Z",
+      "scrapedAt": "2026-12-01T15:11:12.405Z",
       "promotions": [
         {
           "kind": "payment",
@@ -369,7 +367,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-plus-black-256gb-certified-re-newed-sm5s947bzkdeub/",
       "title": "Galaxy S26+ 256GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-01T14:55:09.174Z",
+      "scrapedAt": "2026-12-01T15:11:43.055Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s947bzkdeub/gallery/uk-galaxy-s26-plus-s947-sm5s947bzkdeub-thumb-554575214",
@@ -389,7 +387,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/110377?client_id=1551",
       "title": "Samsung SM-S947BZWDEUB 256GB Smartphone in White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:33.289Z",
+      "scrapedAt": "2026-12-01T15:12:07.529Z",
       "promotions": []
     },
     {
@@ -405,7 +403,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/110377?client_id=1551",
       "title": "Samsung SM-S947BZWDEUB 256GB Smartphone in White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:33.289Z",
+      "scrapedAt": "2026-12-01T15:12:07.529Z",
       "promotions": []
     },
     {
@@ -421,10 +419,9 @@
       "url": "https://www.amazon.co.uk/dp/B0GPDGGYLZ",
       "title": "Samsung Galaxy S26+ 5G (UK Version) SM-S947B 256GB Storage 12GB RAM Android 16 Factory Unlocked Smartphone (White)",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:33.289Z",
+      "scrapedAt": "2026-12-01T15:12:07.529Z",
       "promotions": [],
-      "seller": "AO",
-      "checkedAt": "2026-12-01T14:56:46.994Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15135-7954001",
@@ -440,7 +437,7 @@
       "url": "https://www.argos.co.uk/product/7954001",
       "title": "SIM Free Samsung Galaxy S26+ 5G 256GB AI Mobile Phone White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:33.289Z",
+      "scrapedAt": "2026-12-01T15:12:07.529Z",
       "promotions": []
     },
     {
@@ -456,7 +453,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X1KQI?client_id=1551",
       "title": "Samsung Galaxy S26+ 256Gb With Galaxy Ai Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:33.289Z",
+      "scrapedAt": "2026-12-01T15:12:07.529Z",
       "promotions": []
     },
     {
@@ -472,7 +469,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S947BZWDEUB?client_id=1551",
       "title": "Samsung Galaxy S26+ 5G 6.7\" Quad HD+ Dynamic AMOLED 2X Exynos 2600 12GB RAM 256GB Storage Dual-SIM Android Smartphone - White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:33.289Z",
+      "scrapedAt": "2026-12-01T15:12:07.529Z",
       "promotions": []
     },
     {
@@ -488,7 +485,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 FE 128 GB | 8 GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:37.515Z",
+      "scrapedAt": "2026-12-01T15:11:12.405Z",
       "promotions": [
         {
           "kind": "payment",
@@ -513,13 +510,13 @@
       "retailer": "Amazon.co.uk",
       "condition": "new",
       "price": 469,
-      "inStock": false,
+      "inStock": true,
       "url": "https://www.amazon.co.uk/dp/B0HC7CQ61S",
       "title": "Samsung Galaxy S26 FE, Graphite, 128 GB | Galaxy AI, AI Photo Editor, 50MP, Photo Assist, My FanCam, Super Steady Video, 4900 mAh, 8 GB, 3 Year Warranty Unlocked (UK Version)",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:39.709Z",
+      "scrapedAt": "2026-12-01T15:12:13.503Z",
       "promotions": [],
-      "checkedAt": "2026-12-01T14:56:49.713Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15252-113283",
@@ -534,7 +531,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/113283?client_id=1551",
       "title": "Samsung Galaxy S26 FE 128GB in Pistachio",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:39.709Z",
+      "scrapedAt": "2026-12-01T15:12:13.503Z",
       "promotions": []
     },
     {
@@ -550,7 +547,23 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/113283?client_id=1551",
       "title": "Samsung Galaxy S26 FE 128GB in Pistachio",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:39.709Z",
+      "scrapedAt": "2026-12-01T15:12:13.503Z",
+      "promotions": []
+    },
+    {
+      "id": "pricespy-1751-B0HC719HY4",
+      "phone": {
+        "model": "s26-fe",
+        "storageGb": 128
+      },
+      "retailer": "Amazon.co.uk",
+      "condition": "new",
+      "price": 469,
+      "inStock": false,
+      "url": "https://www.amazon.co.uk/dp/B0HC719HY4",
+      "title": "Samsung Galaxy S26 FE, Pistachio, 128 GB | Galaxy AI, AI Photo Editor, 50MP, Photo Assist, My FanCam, Super Steady Video, 4900 mAh, 8 GB, 3 Year Warranty Unlocked (UK Version)",
+      "source": "pricespy",
+      "scrapedAt": "2026-12-01T15:12:13.503Z",
       "promotions": []
     },
     {
@@ -566,7 +579,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S741BZKDEUB?client_id=1551",
       "title": "Samsung Galaxy S26 FE 5G 6.7\" Full HD+ Dynamic AMOLED 2X Exynos 2500 8GB RAM 128GB Storage Dual-SIM Android Smartphone - Graphite",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:39.709Z",
+      "scrapedAt": "2026-12-01T15:12:13.503Z",
       "promotions": []
     },
     {
@@ -583,7 +596,7 @@
       "url": "https://www.argos.co.uk/product/9795725",
       "title": "SIM Free Samsung Galaxy S26 FE 5G 128GB AI Mobile Phone - Blueberry",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:39.709Z",
+      "scrapedAt": "2026-12-01T15:12:13.503Z",
       "promotions": []
     },
     {
@@ -599,7 +612,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/XARMK?client_id=1551",
       "title": "Samsung Galaxy S26 Fe, 128Gb",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:39.709Z",
+      "scrapedAt": "2026-12-01T15:12:13.503Z",
       "promotions": []
     },
     {
@@ -615,7 +628,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 FE 256 GB | 8 GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:37.515Z",
+      "scrapedAt": "2026-12-01T15:11:12.405Z",
       "promotions": [
         {
           "kind": "payment",
@@ -644,7 +657,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 FE 512 GB | 8 GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:37.515Z",
+      "scrapedAt": "2026-12-01T15:11:12.405Z",
       "promotions": [
         {
           "kind": "payment",
@@ -673,7 +686,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
       "title": "Galaxy S26 Ultra 1TB | 16GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:39.484Z",
+      "scrapedAt": "2026-12-01T15:11:13.970Z",
       "promotions": [
         {
           "kind": "payment",
@@ -705,7 +718,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-ultra-black-1tb-certified-re-newed-sm5s948bzkheub/",
       "title": "Galaxy S26 Ultra 1TB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-01T14:55:09.174Z",
+      "scrapedAt": "2026-12-01T15:11:43.055Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s948bzkheub/gallery/uk-galaxy-s26-ultra-s948-606201-sm5s948bzkheub-thumb-554577953",
@@ -725,7 +738,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
       "title": "Galaxy S26 Ultra 512GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:39.484Z",
+      "scrapedAt": "2026-12-01T15:11:13.970Z",
       "promotions": [
         {
           "kind": "payment",
@@ -757,7 +770,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-512gb-certified-re-newed-sm5s948bzvgeub/",
       "title": "Galaxy S26 Ultra 512GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-01T14:55:09.174Z",
+      "scrapedAt": "2026-12-01T15:11:43.055Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s948bzvgeub/gallery/uk-galaxy-s26-ultra-s948-606201-sm5s948bzvgeub-thumb-554578027",
@@ -773,15 +786,13 @@
       "retailer": "Amazon.co.uk",
       "condition": "new",
       "price": 975,
-      "inStock": true,
+      "inStock": false,
       "url": "https://www.amazon.co.uk/dp/B0GPFTZRKP",
       "title": "Samsung Galaxy S26 Ultra 5G 12GB 512GB SIM-Free Unlocked Smartphone - Black A",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": [],
-      "seller": "Hitech Space",
-      "availabilityNote": "Only 1 left in stock.",
-      "checkedAt": "2026-12-01T14:56:52.952Z"
+      "checkedAt": "2026-12-01T15:13:25.602Z"
     },
     {
       "id": "pricespy-15252-110388",
@@ -796,7 +807,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/110388?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 512GB Smartphone in Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": []
     },
     {
@@ -812,7 +823,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/110388?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 512GB Smartphone in Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": []
     },
     {
@@ -828,8 +839,25 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S948BZWGEUB?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 5G 6.9\" Quad HD+ Dynamic AMOLED 2X Snapdragon 8 Elite 12GB RAM 512GB Storage Dual-SIM Android Smartphone - White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": []
+    },
+    {
+      "id": "pricespy-1751-B0GPDLLB41",
+      "phone": {
+        "model": "s26-ultra",
+        "storageGb": 512
+      },
+      "retailer": "Amazon.co.uk",
+      "condition": "new",
+      "price": 1132.56,
+      "inStock": true,
+      "url": "https://www.amazon.co.uk/dp/B0GPDLLB41",
+      "title": "Samsung Galaxy S26 Ultra 5G (UK Version) SM-S948B 512GB Storage 12GB RAM Android 16 Factory Unlocked Smartphone (White)",
+      "source": "pricespy",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
+      "promotions": [],
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15135-7954616",
@@ -845,7 +873,7 @@
       "url": "https://www.argos.co.uk/product/7954616",
       "title": "SIM Free Samsung Galaxy S26 Ultra 5G 512GB AI Phone - White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": []
     },
     {
@@ -861,7 +889,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X1KQ7?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 512Gb With Galaxy Ai Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": []
     },
     {
@@ -877,7 +905,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10299068?client_id=1551",
       "title": "SAMSUNG Galaxy S26 Ultra - 512 GB, Sky Blue, Blue",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": []
     },
     {
@@ -893,7 +921,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/18963/offer/141138649?client_id=1551",
       "title": "Galaxy S26 Ultra 512GB Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:30.227Z",
+      "scrapedAt": "2026-12-01T15:12:04.509Z",
       "promotions": []
     },
     {
@@ -909,7 +937,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
       "title": "Galaxy S26 Ultra 256GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:39.484Z",
+      "scrapedAt": "2026-12-01T15:11:13.970Z",
       "promotions": [
         {
           "kind": "payment",
@@ -941,12 +969,29 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-certified-re-newed-sm5s948bzkdeub/",
       "title": "Galaxy S26 Ultra 256GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-01T14:55:09.174Z",
+      "scrapedAt": "2026-12-01T15:11:43.055Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s948bzkdeub/gallery/uk-galaxy-s26-ultra-s948-606201-sm5s948bzkdeub-thumb-554577878",
         "alt": "Galaxy S26 Ultra Certified Re-Newed"
       }
+    },
+    {
+      "id": "pricespy-1751-B0G53XJJ7H",
+      "phone": {
+        "model": "s26-ultra",
+        "storageGb": 256
+      },
+      "retailer": "Amazon.co.uk",
+      "condition": "new",
+      "price": 869,
+      "inStock": true,
+      "url": "https://www.amazon.co.uk/dp/B0G53XJJ7H",
+      "title": "Samsung Galaxy S26 Ultra AI Phone, Privacy Display, Snapdragon AP, 200MP Camera, 12 GB Memory, 256 GB Storage, 5000 mAh Battery, Galaxy AI, Cobalt Violet, 3 Year Extended Warranty (UK Version)",
+      "source": "pricespy",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
+      "promotions": [],
+      "stockUnverified": true
     },
     {
       "id": "pricespy-1751-B0G53Y3239",
@@ -961,27 +1006,8 @@
       "url": "https://www.amazon.co.uk/dp/B0G53Y3239",
       "title": "Samsung Galaxy S26 Ultra AI Phone, Privacy Display, Snapdragon AP, 200MP Camera, 12 GB Memory, 256 GB Storage, 5000 mAh Battery, Galaxy AI, White, 3 Year Extended Warranty (UK Version)",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
-    },
-    {
-      "id": "pricespy-1751-B0GPDC4R63",
-      "phone": {
-        "model": "s26-ultra",
-        "storageGb": 256
-      },
-      "retailer": "Amazon.co.uk",
-      "condition": "new",
-      "price": 897.99,
-      "inStock": true,
-      "url": "https://www.amazon.co.uk/dp/B0GPDC4R63",
-      "title": "Samsung Galaxy S26 Ultra 5G (SM-S948B), 256 GB, Black | Rugged Smartphone 5G, Android 13, 50 MP + 13 MP + 50 MP, 8800 mAh Battery, NFC, Dual SIM, IP68/IP69K",
-      "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
-      "promotions": [],
-      "seller": "Last minute deal",
-      "availabilityNote": "Only 4 left in stock.",
-      "checkedAt": "2026-12-01T14:57:05.264Z"
     },
     {
       "id": "pricespy-15252-110392",
@@ -996,7 +1022,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/110392?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 256GB Smartphone in Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
     },
     {
@@ -1012,7 +1038,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/110392?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 256GB Smartphone in Cobalt Violet",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
     },
     {
@@ -1029,7 +1055,7 @@
       "url": "https://www.argos.co.uk/product/7954575",
       "title": "SIM Free Samsung Galaxy S26 Ultra 5G 256GB AI Phone - White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
     },
     {
@@ -1045,7 +1071,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X1KQ8?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 256Gb With Galaxy Ai Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
     },
     {
@@ -1061,7 +1087,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S948BZWDEUB?client_id=1551",
       "title": "Samsung Galaxy S26 Ultra 5G 6.9\" Quad HD+ Dynamic AMOLED 2X Snapdragon 8 Elite 12GB RAM 256GB Storage Dual-SIM Android Smartphone - White",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
     },
     {
@@ -1077,7 +1103,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10299103?client_id=1551",
       "title": "SAMSUNG Galaxy S26 Ultra - 256 GB, Black, Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
     },
     {
@@ -1093,7 +1119,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/18963/offer/141138641?client_id=1551",
       "title": "Galaxy S26 Ultra 256GB Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:27.677Z",
+      "scrapedAt": "2026-12-01T15:12:01.634Z",
       "promotions": []
     },
     {
@@ -1109,7 +1135,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s25/buy/",
       "title": "Galaxy S25 128GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:42.395Z",
+      "scrapedAt": "2026-12-01T15:11:16.433Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1124,23 +1150,21 @@
       }
     },
     {
-      "id": "pricespy-1751-B0DY6B7QY3",
+      "id": "pricespy-1751-B0DXFKBB3S",
       "phone": {
         "model": "s25",
         "storageGb": 128
       },
       "retailer": "Amazon.co.uk",
       "condition": "new",
-      "price": 486,
+      "price": 479.89,
       "inStock": true,
-      "url": "https://www.amazon.co.uk/dp/B0DY6B7QY3",
-      "title": "Samsung Galaxy S25 128GB ICYBLUE",
+      "url": "https://www.amazon.co.uk/dp/B0DXFKBB3S",
+      "title": "Samsung Galaxy S25 128GB NAVY",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:51.292Z",
+      "scrapedAt": "2026-12-01T15:12:25.508Z",
       "promotions": [],
-      "seller": "Electronics-town",
-      "availabilityNote": "Only 5 left in stock.",
-      "checkedAt": "2026-12-01T14:57:13.991Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-43024-SM-S931BLGDEUB",
@@ -1155,7 +1179,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S931BLGDEUB?client_id=1551",
       "title": "Samsung Galaxy S25 5G 6.2\" Full HD+ Dynamic AMOLED 2X Snapdragon 8 Elite 12GB RAM 128GB Storage Dual-SIM Android Smartphone - Mint",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:51.292Z",
+      "scrapedAt": "2026-12-01T15:12:25.508Z",
       "promotions": []
     },
     {
@@ -1172,7 +1196,7 @@
       "url": "https://www.argos.co.uk/product/4667827",
       "title": "SIM Free Samsung Galaxy S25 5G 128GB AI Mobile Phone Silver",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:51.292Z",
+      "scrapedAt": "2026-12-01T15:12:25.508Z",
       "promotions": []
     },
     {
@@ -1188,7 +1212,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s25/buy/",
       "title": "Galaxy S25 256GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:42.395Z",
+      "scrapedAt": "2026-12-01T15:11:16.433Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1210,16 +1234,14 @@
       },
       "retailer": "Amazon.co.uk",
       "condition": "new",
-      "price": 517.99,
+      "price": 520,
       "inStock": true,
       "url": "https://www.amazon.co.uk/dp/B0DVC8TJQ1",
       "title": "Samsung Galaxy S25 256GB NAVY",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:54.307Z",
+      "scrapedAt": "2026-12-01T15:12:28.512Z",
       "promotions": [],
-      "seller": "Sky_deals4u",
-      "availabilityNote": "Only 11 left in stock.",
-      "checkedAt": "2026-12-01T14:57:31.930Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15135-4667906",
@@ -1235,7 +1257,7 @@
       "url": "https://www.argos.co.uk/product/4667906",
       "title": "SIM Free Samsung Galaxy S25 5G 256GB AI Mobile Phone Silver",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:54.307Z",
+      "scrapedAt": "2026-12-01T15:12:28.512Z",
       "promotions": []
     },
     {
@@ -1251,7 +1273,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s25-ultra/buy/",
       "title": "Galaxy S25 Ultra 512GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-01T14:54:45.271Z",
+      "scrapedAt": "2026-12-01T15:11:19.483Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1266,39 +1288,21 @@
       }
     },
     {
-      "id": "pricespy-1751-B0DPR66QFK",
+      "id": "pricespy-1751-B0DPR53BG4",
       "phone": {
         "model": "s25-ultra",
         "storageGb": 512
       },
       "retailer": "Amazon.co.uk",
       "condition": "new",
-      "price": 879,
+      "price": 760,
       "inStock": true,
-      "url": "https://www.amazon.co.uk/dp/B0DPR66QFK",
-      "title": "Samsung Galaxy S25 Ultra AI Smartphone, Galaxy AI, 12GB Memory, 512GB Storage, 200MP Camera, S Pen Included, Titanium Silverblue, 3 Year Manufacturer Extended Warranty (UK Version)",
+      "url": "https://www.amazon.co.uk/dp/B0DPR53BG4",
+      "title": "Samsung Galaxy S25 Ultra AI Smartphone, Galaxy AI, 12GB Memory, 512GB Storage, 200MP Camera, S Pen Included, Titanium Grey, 3 Year Manufacturer Extended Warranty (UK Version)",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:45.327Z",
+      "scrapedAt": "2026-12-01T15:12:19.762Z",
       "promotions": [],
-      "seller": "CyberCore Innovations",
-      "checkedAt": "2026-12-01T14:57:58.906Z"
-    },
-    {
-      "id": "pricespy-1751-B0DVCC9V6Z",
-      "phone": {
-        "model": "s25-ultra",
-        "storageGb": 512
-      },
-      "retailer": "Amazon.co.uk",
-      "condition": "new",
-      "price": 890.99,
-      "inStock": false,
-      "url": "https://www.amazon.co.uk/dp/B0DVCC9V6Z",
-      "title": "Samsung Galaxy S25 Ultra 512GB TITANIUM GRAY",
-      "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:45.327Z",
-      "promotions": [],
-      "checkedAt": "2026-12-01T14:57:55.953Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-43024-SM-S938BZBGEUB",
@@ -1313,7 +1317,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S938BZBGEUB?client_id=1551",
       "title": "Samsung Galaxy S25 Ultra Qualcomm Snapdragon 8 Elite 12GB 512GB Storage 6.9\" Dynamic AMOLED Android 15 Smartphone - Titanium Silverblue",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:45.327Z",
+      "scrapedAt": "2026-12-01T15:12:19.762Z",
       "promotions": []
     },
     {
@@ -1329,7 +1333,7 @@
       "url": "https://www.argos.co.uk/product/4668156",
       "title": "SIM Free Samsung Galaxy S25 Ultra 5G 512GB AI Phone - Blue",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:45.327Z",
+      "scrapedAt": "2026-12-01T15:12:19.762Z",
       "promotions": []
     },
     {
@@ -1345,7 +1349,7 @@
       "url": "https://store.google.com/gb/config/pixel_11?hl=en-GB",
       "title": "Pixel 11 Obsidian 256GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:13.379Z",
+      "scrapedAt": "2026-12-01T15:11:46.526Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1373,10 +1377,9 @@
       "url": "https://www.amazon.co.uk/dp/B0H62NRX69",
       "title": "Google Pixel 11 - Unlocked Android Smartphone - Pistachio, 256GB | With Gemini Intelligence, 30+ Hour Battery, and 6.3” Super Actua Display",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:12.306Z",
+      "scrapedAt": "2026-12-01T15:12:46.558Z",
       "promotions": [],
-      "seller": "Amazon",
-      "checkedAt": "2026-12-01T14:58:07.904Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15098-10307456",
@@ -1391,7 +1394,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10307456?client_id=1551",
       "title": "GOOGLE Pixel 11 - 256 GB, Pistachio, Green",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:12.306Z",
+      "scrapedAt": "2026-12-01T15:12:46.558Z",
       "promotions": []
     },
     {
@@ -1407,7 +1410,7 @@
       "url": "https://www.argos.co.uk/product/9833010",
       "title": "SIM Free Google Pixel 11 5G 256GB AI Mobile Phone - Pistachio",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:12.306Z",
+      "scrapedAt": "2026-12-01T15:12:46.558Z",
       "promotions": []
     },
     {
@@ -1423,7 +1426,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X90KY?client_id=1551",
       "title": "Google Pixel 11 Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:12.306Z",
+      "scrapedAt": "2026-12-01T15:12:46.558Z",
       "promotions": []
     },
     {
@@ -1439,7 +1442,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/113464?client_id=1551",
       "title": "Google Pixel 11 256GB in Hibiscus",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:12.306Z",
+      "scrapedAt": "2026-12-01T15:12:46.558Z",
       "promotions": []
     },
     {
@@ -1456,7 +1459,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/113464?client_id=1551",
       "title": "Google Pixel 11 256GB in Hibiscus",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:12.306Z",
+      "scrapedAt": "2026-12-01T15:12:46.558Z",
       "promotions": []
     },
     {
@@ -1472,7 +1475,7 @@
       "url": "https://store.google.com/gb/config/pixel_11?hl=en-GB",
       "title": "Pixel 11 Obsidian 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:13.379Z",
+      "scrapedAt": "2026-12-01T15:11:46.526Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1494,16 +1497,16 @@
       },
       "retailer": "Amazon.co.uk",
       "condition": "new",
-      "price": 599,
+      "price": 499.17,
       "wasPrice": 999,
       "inStock": true,
       "url": "https://www.amazon.co.uk/dp/B0H62JKVJP",
       "title": "Google Pixel 11 - Unlocked Android Smartphone - Obsidian, 512GB | With Gemini Intelligence, 30+ Hour Battery, and 6.3” Super Actua Display",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:15.359Z",
+      "scrapedAt": "2026-12-01T15:12:49.507Z",
       "promotions": [],
       "seller": "Amazon",
-      "checkedAt": "2026-12-01T14:58:25.892Z"
+      "checkedAt": "2026-12-01T15:14:58.699Z"
     },
     {
       "id": "pricespy-15098-10307465",
@@ -1518,7 +1521,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10307465?client_id=1551",
       "title": "GOOGLE Pixel 11 - 512 GB, Pistachio, Green",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:15.359Z",
+      "scrapedAt": "2026-12-01T15:12:49.507Z",
       "promotions": []
     },
     {
@@ -1534,7 +1537,7 @@
       "url": "https://www.argos.co.uk/product/9972043",
       "title": "SIM Free Google Pixel 11 5G 512GB AI Mobile Phone - Frost",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:15.359Z",
+      "scrapedAt": "2026-12-01T15:12:49.507Z",
       "promotions": []
     },
     {
@@ -1550,7 +1553,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X90KO?client_id=1551",
       "title": "Google Pixel 11 Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:15.359Z",
+      "scrapedAt": "2026-12-01T15:12:49.507Z",
       "promotions": []
     },
     {
@@ -1566,7 +1569,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro Canyon 256GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:15.809Z",
+      "scrapedAt": "2026-12-01T15:11:49.485Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/beOpcloabeF__4tAXQNPZhrLwrCQcydc0MwgriEsw091bZezEmD00e_uSfumkQCr1ye-lZFvDd-oQQFtg2DBxYelQGi-BxUDMVo",
@@ -1583,33 +1586,13 @@
       "condition": "new",
       "price": 769,
       "wasPrice": 1079,
-      "inStock": false,
+      "inStock": true,
       "url": "https://www.amazon.co.uk/dp/B0H62T8RPM",
       "title": "Google Pixel 11 Pro, SIM-Free Android Mobile Phone, Gemini, 256GB, Obsidian | Unlocked, 6.3-Inch Super Actua Display, 50MP Camera with 120x Zoom, 30+ Hour Battery, IP68, 7 Years of OS Updates",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:06.293Z",
+      "scrapedAt": "2026-12-01T15:12:40.510Z",
       "promotions": [],
-      "checkedAt": "2026-12-01T14:58:28.856Z"
-    },
-    {
-      "id": "pricespy-1751-B0H62RT8NG",
-      "phone": {
-        "model": "pixel-11-pro",
-        "storageGb": 256
-      },
-      "retailer": "Amazon.co.uk",
-      "condition": "new",
-      "price": 769,
-      "wasPrice": 1079,
-      "inStock": true,
-      "url": "https://www.amazon.co.uk/dp/B0H62RT8NG",
-      "title": "Google Pixel 11 Pro, SIM-Free, Android Mobile Phone, Gemini, 256GB, Olive | Unlocked, 6.3-Inch Super Actua Display, 50MP Camera with 120x Zoom, 30+ Hour Battery, IP68, 7 Years of OS Updates",
-      "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:06.293Z",
-      "promotions": [],
-      "seller": "Amazon",
-      "availabilityNote": "Only 1 left in stock.",
-      "checkedAt": "2026-12-01T14:58:31.876Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15098-10307538",
@@ -1624,7 +1607,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10307538?client_id=1551",
       "title": "GOOGLE Pixel 11 Pro - 256 GB, Canyon, Orange",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:06.293Z",
+      "scrapedAt": "2026-12-01T15:12:40.510Z",
       "promotions": []
     },
     {
@@ -1641,7 +1624,7 @@
       "url": "https://www.argos.co.uk/product/9895395",
       "title": "SIM Free Google Pixel 11 Pro 5G 256GB AI Mobile Phone - Obsidian",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:06.293Z",
+      "scrapedAt": "2026-12-01T15:12:40.510Z",
       "promotions": []
     },
     {
@@ -1657,7 +1640,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X90K8?client_id=1551",
       "title": "Google Pixel 11 Pro Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:06.293Z",
+      "scrapedAt": "2026-12-01T15:12:40.510Z",
       "promotions": []
     },
     {
@@ -1673,7 +1656,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/113471?client_id=1551",
       "title": "Google Pixel 11 Pro 256GB in Fog",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:06.293Z",
+      "scrapedAt": "2026-12-01T15:12:40.510Z",
       "promotions": []
     },
     {
@@ -1690,7 +1673,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/113471?client_id=1551",
       "title": "Google Pixel 11 Pro 256GB in Fog",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:06.293Z",
+      "scrapedAt": "2026-12-01T15:12:40.510Z",
       "promotions": []
     },
     {
@@ -1706,7 +1689,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro XL Canyon 256GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:15.809Z",
+      "scrapedAt": "2026-12-01T15:11:49.485Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/beOpcloabeF__4tAXQNPZhrLwrCQcydc0MwgriEsw091bZezEmD00e_uSfumkQCr1ye-lZFvDd-oQQFtg2DBxYelQGi-BxUDMVo",
@@ -1727,10 +1710,9 @@
       "url": "https://www.amazon.co.uk/dp/B0H62VSP4R",
       "title": "Google Pixel 11 Pro XL – Unlocked Android Smartphone – Canyon, 256GB | With Gemini Intelligence, 30+ Hour Battery and 6.8\" Super Actua Display",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:00.343Z",
+      "scrapedAt": "2026-12-01T15:12:34.513Z",
       "promotions": [],
-      "seller": "Amazon",
-      "checkedAt": "2026-12-01T14:58:37.909Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15098-10307536",
@@ -1745,7 +1727,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10307536?client_id=1551",
       "title": "GOOGLE Pixel 11 Pro XL - 256 GB, Olive, Green",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:00.343Z",
+      "scrapedAt": "2026-12-01T15:12:34.513Z",
       "promotions": []
     },
     {
@@ -1761,7 +1743,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/113477?client_id=1551",
       "title": "Google Pixel 11 Pro XL 256GB in Olive",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:00.343Z",
+      "scrapedAt": "2026-12-01T15:12:34.513Z",
       "promotions": []
     },
     {
@@ -1778,7 +1760,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/113477?client_id=1551",
       "title": "Google Pixel 11 Pro XL 256GB in Olive",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:00.343Z",
+      "scrapedAt": "2026-12-01T15:12:34.513Z",
       "promotions": []
     },
     {
@@ -1795,7 +1777,7 @@
       "url": "https://www.argos.co.uk/product/9915172",
       "title": "SIM Free Google Pixel 11 Pro XL 5G 256GB AI Mobile Phone - Obsidian",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:00.343Z",
+      "scrapedAt": "2026-12-01T15:12:34.513Z",
       "promotions": []
     },
     {
@@ -1811,7 +1793,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X90KX?client_id=1551",
       "title": "Google Pixel 11 Pro Xl Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:00.343Z",
+      "scrapedAt": "2026-12-01T15:12:34.513Z",
       "promotions": []
     },
     {
@@ -1827,7 +1809,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro Canyon 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:15.809Z",
+      "scrapedAt": "2026-12-01T15:11:49.485Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/beOpcloabeF__4tAXQNPZhrLwrCQcydc0MwgriEsw091bZezEmD00e_uSfumkQCr1ye-lZFvDd-oQQFtg2DBxYelQGi-BxUDMVo",
@@ -1848,27 +1830,9 @@
       "url": "https://www.amazon.co.uk/dp/B0H634CFSV",
       "title": "Google Pixel 11 Pro, SIM-Free, Android Mobile Phone, Gemini, 512GB, Olive | Unlocked, 6.3-Inch Super Actua Display, 50MP Camera with 120x Zoom, 30+ Hour Battery, IP68, 7 Years of OS Updates",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:09.262Z",
+      "scrapedAt": "2026-12-01T15:12:43.559Z",
       "promotions": [],
-      "seller": "Amazon",
-      "checkedAt": "2026-12-01T14:58:49.932Z"
-    },
-    {
-      "id": "pricespy-1751-B0H62MKPHL",
-      "phone": {
-        "model": "pixel-11-pro",
-        "storageGb": 512
-      },
-      "retailer": "Amazon.co.uk",
-      "condition": "new",
-      "price": 899,
-      "inStock": false,
-      "url": "https://www.amazon.co.uk/dp/B0H62MKPHL",
-      "title": "Google Pixel 11 Pro, SIM-Free Android Mobile Phone, Gemini, 512GB, Obsidian | Unlocked, 6.3-Inch Super Actua Display, 50MP Camera with 120x Zoom, 30+ Hour Battery, IP68, 7 Years of OS Updates",
-      "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:09.262Z",
-      "promotions": [],
-      "checkedAt": "2026-12-01T14:58:55.900Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15098-10308554",
@@ -1883,7 +1847,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10308554?client_id=1551",
       "title": "GOOGLE Pixel 11 Pro - 512 GB, Canyon, Orange",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:09.262Z",
+      "scrapedAt": "2026-12-01T15:12:43.559Z",
       "promotions": []
     },
     {
@@ -1900,7 +1864,7 @@
       "url": "https://www.argos.co.uk/product/9780864",
       "title": "SIM Free Google Pixel 11 Pro 5G 512GB AI Mobile Phone - Canyon",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:09.262Z",
+      "scrapedAt": "2026-12-01T15:12:43.559Z",
       "promotions": []
     },
     {
@@ -1916,7 +1880,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X90KT?client_id=1551",
       "title": "Google Pixel 11 Pro Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:09.262Z",
+      "scrapedAt": "2026-12-01T15:12:43.559Z",
       "promotions": []
     },
     {
@@ -1932,7 +1896,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro XL Canyon 512GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:15.809Z",
+      "scrapedAt": "2026-12-01T15:11:49.485Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/beOpcloabeF__4tAXQNPZhrLwrCQcydc0MwgriEsw091bZezEmD00e_uSfumkQCr1ye-lZFvDd-oQQFtg2DBxYelQGi-BxUDMVo",
@@ -1953,7 +1917,7 @@
       "url": "https://www.amazon.co.uk/dp/B0H62MGMFV",
       "title": "Google Pixel 11 Pro XL – Unlocked Android Smartphone – Canyon, 512GB | With Gemini Intelligence, 30+ Hour Battery and 6.8\" Super Actua Display",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:03.253Z",
+      "scrapedAt": "2026-12-01T15:12:37.493Z",
       "promotions": [],
       "stockUnverified": true
     },
@@ -1971,7 +1935,7 @@
       "url": "https://www.argos.co.uk/product/9976960",
       "title": "SIM Free Google Pixel 11 Pro XL 5G 512GB AI Mobile Phone - Olive",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:03.253Z",
+      "scrapedAt": "2026-12-01T15:12:37.493Z",
       "promotions": []
     },
     {
@@ -1987,7 +1951,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10307546?client_id=1551",
       "title": "GOOGLE Pixel 11 Pro XL - 512 GB, Olive, Green",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:03.253Z",
+      "scrapedAt": "2026-12-01T15:12:37.493Z",
       "promotions": []
     },
     {
@@ -2003,7 +1967,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/18963/offer/143781030?client_id=1551",
       "title": "Pixel 11 Pro XL 512GB Canyon",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:03.253Z",
+      "scrapedAt": "2026-12-01T15:12:37.493Z",
       "promotions": []
     },
     {
@@ -2019,7 +1983,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/X90KL?client_id=1551",
       "title": "Google Pixel 11 Pro Xl Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:03.253Z",
+      "scrapedAt": "2026-12-01T15:12:37.493Z",
       "promotions": []
     },
     {
@@ -2035,7 +1999,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro Obsidian (matte) 1TB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:15.809Z",
+      "scrapedAt": "2026-12-01T15:11:49.485Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/beOpcloabeF__4tAXQNPZhrLwrCQcydc0MwgriEsw091bZezEmD00e_uSfumkQCr1ye-lZFvDd-oQQFtg2DBxYelQGi-BxUDMVo",
@@ -2055,7 +2019,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro XL Obsidian (matte) 1TB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:15.809Z",
+      "scrapedAt": "2026-12-01T15:11:49.485Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/beOpcloabeF__4tAXQNPZhrLwrCQcydc0MwgriEsw091bZezEmD00e_uSfumkQCr1ye-lZFvDd-oQQFtg2DBxYelQGi-BxUDMVo",
@@ -2075,7 +2039,7 @@
       "url": "https://store.google.com/gb/config/pixel_10?hl=en-GB",
       "title": "Pixel 10 Obsidian 128 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:18.569Z",
+      "scrapedAt": "2026-12-01T15:11:52.230Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/H88TwgqqpXL6cKeAf5-UFSCqPFUZDS9PZ5FhpqhgHR7yPNtS8xJ-vAfMxbMOFdAp7U0JqzFQgKpckCFkQcd9AFELnabFJplXNg",
@@ -2095,7 +2059,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/WQRIZ?client_id=1551",
       "title": "Google Pixel 10 Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:24.312Z",
+      "scrapedAt": "2026-12-01T15:12:58.543Z",
       "promotions": []
     },
     {
@@ -2111,7 +2075,7 @@
       "url": "https://www.argos.co.uk/product/7718388",
       "title": "SIM Free Google Pixel 10 5G 128GB AI Mobile Phone - Obsidian",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:24.312Z",
+      "scrapedAt": "2026-12-01T15:12:58.543Z",
       "promotions": []
     },
     {
@@ -2127,7 +2091,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10289319?client_id=1551",
       "title": "GOOGLE Pixel 10 - 128 GB, Obsidian, Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:24.312Z",
+      "scrapedAt": "2026-12-01T15:12:58.543Z",
       "promotions": []
     },
     {
@@ -2143,10 +2107,9 @@
       "url": "https://www.amazon.co.uk/dp/B0FHJNDQBR",
       "title": "Google Pixel 10 - Unlocked Android Smartphone with Gemini, Advanced Triple Rear Camera, 24+ Hour Battery and 6.3\" Actua Display - Obsidian, 128GB",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:24.312Z",
+      "scrapedAt": "2026-12-01T15:12:58.543Z",
       "promotions": [],
-      "seller": "Amazon",
-      "checkedAt": "2026-12-01T14:59:14.162Z"
+      "stockUnverified": true
     },
     {
       "id": "pricespy-15252-108863",
@@ -2161,7 +2124,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/108863?client_id=1551",
       "title": "Google Pixel 10 128GB Smartphone in Obsidian Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:24.312Z",
+      "scrapedAt": "2026-12-01T15:12:58.543Z",
       "promotions": []
     },
     {
@@ -2177,7 +2140,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/108863?client_id=1551",
       "title": "Google Pixel 10 128GB Smartphone in Obsidian Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:24.312Z",
+      "scrapedAt": "2026-12-01T15:12:58.543Z",
       "promotions": []
     },
     {
@@ -2193,7 +2156,7 @@
       "url": "https://store.google.com/gb/config/pixel_10?hl=en-GB",
       "title": "Pixel 10 Obsidian 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:18.569Z",
+      "scrapedAt": "2026-12-01T15:11:52.230Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/H88TwgqqpXL6cKeAf5-UFSCqPFUZDS9PZ5FhpqhgHR7yPNtS8xJ-vAfMxbMOFdAp7U0JqzFQgKpckCFkQcd9AFELnabFJplXNg",
@@ -2213,7 +2176,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10289322?client_id=1551",
       "title": "GOOGLE Pixel 10 - 256 GB, Obsidian, Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:27.285Z",
+      "scrapedAt": "2026-12-01T15:13:01.553Z",
       "promotions": []
     },
     {
@@ -2229,7 +2192,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/18963/offer/137844716?client_id=1551",
       "title": "Pixel 10 256GB Obsidian",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:27.285Z",
+      "scrapedAt": "2026-12-01T15:13:01.553Z",
       "promotions": []
     },
     {
@@ -2245,7 +2208,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15251/offer/WQRJ3?client_id=1551",
       "title": "Google Pixel 10 Mobile",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:27.285Z",
+      "scrapedAt": "2026-12-01T15:13:01.553Z",
       "promotions": []
     },
     {
@@ -2261,7 +2224,7 @@
       "url": "https://www.amazon.co.uk/dp/B0FHL23X3Z",
       "title": "Google Pixel 10 - Unlocked Android Smartphone with Gemini, Advanced Triple Rear Camera, 24+ Hour Battery and 6.3\" Actua Display - Obsidian, 256GB",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:27.285Z",
+      "scrapedAt": "2026-12-01T15:13:01.553Z",
       "promotions": []
     },
     {
@@ -2277,7 +2240,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Obsidian 128 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:22.017Z",
+      "scrapedAt": "2026-12-01T15:11:55.499Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2297,7 +2260,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15252/offer/108871?client_id=1551",
       "title": "Google Pixel 10 Pro 128GB Smartphone in Obsidian Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:21.376Z",
+      "scrapedAt": "2026-12-01T15:12:55.509Z",
       "promotions": []
     },
     {
@@ -2313,7 +2276,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15299/offer/108871?client_id=1551",
       "title": "Google Pixel 10 Pro 128GB Smartphone in Obsidian Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:21.376Z",
+      "scrapedAt": "2026-12-01T15:12:55.509Z",
       "promotions": []
     },
     {
@@ -2329,7 +2292,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10289335?client_id=1551",
       "title": "GOOGLE Pixel 10 Pro - 128 GB, Obsidian, Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:21.376Z",
+      "scrapedAt": "2026-12-01T15:12:55.509Z",
       "promotions": []
     },
     {
@@ -2345,7 +2308,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Moonstone 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:22.017Z",
+      "scrapedAt": "2026-12-01T15:11:55.499Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2365,7 +2328,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Moonstone 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:22.017Z",
+      "scrapedAt": "2026-12-01T15:11:55.499Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2385,7 +2348,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Obsidian 1 TB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:22.017Z",
+      "scrapedAt": "2026-12-01T15:11:55.499Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2405,7 +2368,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro XL Obsidian 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:22.017Z",
+      "scrapedAt": "2026-12-01T15:11:55.499Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2425,7 +2388,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/15098/offer/10289394?client_id=1551",
       "title": "GOOGLE Pixel 10 Pro XL - 256 GB, Obsidian, Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:18.214Z",
+      "scrapedAt": "2026-12-01T15:12:52.493Z",
       "promotions": []
     },
     {
@@ -2441,7 +2404,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/18963/offer/137844776?client_id=1551",
       "title": "Pixel 10 Pro XL 256GB Obsidian",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:18.214Z",
+      "scrapedAt": "2026-12-01T15:12:52.493Z",
       "promotions": []
     },
     {
@@ -2457,7 +2420,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro XL Moonstone 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:22.017Z",
+      "scrapedAt": "2026-12-01T15:11:55.499Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2477,7 +2440,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro XL Obsidian 1 TB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:22.017Z",
+      "scrapedAt": "2026-12-01T15:11:55.499Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2497,7 +2460,7 @@
       "url": "https://store.google.com/gb/config/pixel_10a?hl=en-GB",
       "title": "Pixel 10a Obsidian 128 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:24.528Z",
+      "scrapedAt": "2026-12-01T15:11:58.410Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/D5icple_N2oELSuOKPpMRDjjBJoQj2xDRJmt81rMC12JllvYHhuCPlAGcK-44QGu0XFKwbwNTcn4pRiqaFP-qZv3liRQzm7eFGg",
@@ -2518,26 +2481,9 @@
       "url": "https://www.amazon.co.uk/dp/B0GGCBQWG4",
       "title": "Google Pixel 10a - 7 years of new updates and features, 30+ hours battery, Camera Coach, Gemini Live, Pixel Safe - Lavender, 128GB",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:30.373Z",
+      "scrapedAt": "2026-12-01T15:13:04.489Z",
       "promotions": [],
       "stockUnverified": true
-    },
-    {
-      "id": "pricespy-1751-B0GGBVQR16",
-      "phone": {
-        "model": "pixel-10a",
-        "storageGb": 128
-      },
-      "retailer": "Amazon.co.uk",
-      "condition": "new",
-      "price": 362.05,
-      "inStock": false,
-      "url": "https://www.amazon.co.uk/dp/B0GGBVQR16",
-      "title": "Google Pixel 10a - 7 years of new updates and features, 30+ hours battery, Camera Coach, Gemini Live, Pixel Safe - Berry, 128GB",
-      "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:30.373Z",
-      "promotions": [],
-      "checkedAt": "2026-12-01T14:59:19.823Z"
     },
     {
       "id": "pricespy-15135-7939208",
@@ -2552,7 +2498,7 @@
       "url": "https://www.argos.co.uk/product/7939208",
       "title": "SIM Free Google Pixel 10a 5G 128GB AI Mobile Phone Lavender",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:56:30.373Z",
+      "scrapedAt": "2026-12-01T15:13:04.489Z",
       "promotions": []
     },
     {
@@ -2568,7 +2514,7 @@
       "url": "https://store.google.com/gb/config/pixel_10a?hl=en-GB",
       "title": "Pixel 10a Obsidian 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-01T14:55:24.528Z",
+      "scrapedAt": "2026-12-01T15:11:58.410Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/D5icple_N2oELSuOKPpMRDjjBJoQj2xDRJmt81rMC12JllvYHhuCPlAGcK-44QGu0XFKwbwNTcn4pRiqaFP-qZv3liRQzm7eFGg",
@@ -2588,7 +2534,7 @@
       "url": "https://www.amazon.co.uk/dp/B0DTHP4TJ9",
       "title": "Samsung Galaxy S25 Ultra 256GB TITANIUM GRAY",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:42.294Z",
+      "scrapedAt": "2026-12-01T15:12:16.505Z",
       "promotions": [],
       "stockUnverified": true
     },
@@ -2605,7 +2551,7 @@
       "url": "https://pricespy.co.uk/go-to-shop/43024/offer/SM-S938BZKDEUB?client_id=1551",
       "title": "Samsung Galaxy S25 Ultra 5G 6.9\" Quad HD+ Dynamic AMOLED 2X Snapdragon 8 Elite 12GB RAM 256GB Storage Dual-SIM Android Smartphone - Black Titanium",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:42.294Z",
+      "scrapedAt": "2026-12-01T15:12:16.505Z",
       "promotions": []
     },
     {
@@ -2621,7 +2567,7 @@
       "url": "https://www.argos.co.uk/product/4668101",
       "title": "SIM Free Samsung Galaxy S25 Ultra 5G 256GB AI Phone - Black",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:42.294Z",
+      "scrapedAt": "2026-12-01T15:12:16.505Z",
       "promotions": []
     },
     {
@@ -2637,7 +2583,7 @@
       "url": "https://www.amazon.co.uk/dp/B0DVLXBVCR",
       "title": "Samsung Galaxy S25+ 256GB SILVER SHADOW",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:48.178Z",
+      "scrapedAt": "2026-12-01T15:12:22.486Z",
       "promotions": [],
       "stockUnverified": true
     },
@@ -2655,7 +2601,7 @@
       "url": "https://www.argos.co.uk/product/7752708",
       "title": "SIM Free Samsung Galaxy S25 FE 128GB AI Mobile Phone - Navy",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:57.485Z",
+      "scrapedAt": "2026-12-01T15:12:31.515Z",
       "promotions": []
     },
     {
@@ -2671,7 +2617,7 @@
       "url": "https://www.amazon.co.uk/dp/B0FT1X9NX5",
       "title": "Samsung Galaxy S25 FE 5G SM-S731B Exynos 2400 8GB RAM SIM-Free Unlocked Android 16 Smartphone (Jetblack, 128, GB)",
       "source": "pricespy",
-      "scrapedAt": "2026-12-01T14:55:57.485Z",
+      "scrapedAt": "2026-12-01T15:12:31.515Z",
       "promotions": [],
       "stockUnverified": true
     }
@@ -2885,15 +2831,15 @@
       "condition": "new",
       "current": {
         "price": 1129,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1129,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1129,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -2906,15 +2852,15 @@
       "condition": "refurbished",
       "current": {
         "price": 959,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 959,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 959,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -2926,12 +2872,12 @@
       },
       "condition": "new",
       "current": {
-        "price": 619,
-        "at": "2026-12-01T14:56:30.379Z"
+        "price": 669,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
-        "price": 619,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 669,
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 619,
@@ -2948,15 +2894,15 @@
       "condition": "refurbished",
       "current": {
         "price": 809,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 809,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 809,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -2969,15 +2915,15 @@
       "condition": "new",
       "current": {
         "price": 1099,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1099,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1099,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -2990,15 +2936,15 @@
       "condition": "refurbished",
       "current": {
         "price": 1139,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1139,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1139,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3011,15 +2957,15 @@
       "condition": "new",
       "current": {
         "price": 769,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 769,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 769,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3032,15 +2978,15 @@
       "condition": "refurbished",
       "current": {
         "price": 999,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 999,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 999,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3053,15 +2999,15 @@
       "condition": "new",
       "current": {
         "price": 469,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 469,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 469,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3074,15 +3020,15 @@
       "condition": "new",
       "current": {
         "price": 799,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 799,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 799,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3095,15 +3041,15 @@
       "condition": "new",
       "current": {
         "price": 949,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 949,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 949,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3116,15 +3062,15 @@
       "condition": "new",
       "current": {
         "price": 1859,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1859,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1859,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3137,15 +3083,15 @@
       "condition": "refurbished",
       "current": {
         "price": 1579,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1579,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1579,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3157,12 +3103,12 @@
       },
       "condition": "new",
       "current": {
-        "price": 975,
-        "at": "2026-12-01T14:56:30.379Z"
+        "price": 1069,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
-        "price": 975,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 1069,
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 975,
@@ -3179,15 +3125,15 @@
       "condition": "refurbished",
       "current": {
         "price": 1299,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1299,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1299,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3199,12 +3145,12 @@
       },
       "condition": "new",
       "current": {
-        "price": 897.99,
-        "at": "2026-12-01T14:56:30.379Z"
+        "price": 899,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
-        "price": 897.99,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 899,
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 897.99,
@@ -3221,15 +3167,15 @@
       "condition": "refurbished",
       "current": {
         "price": 1149,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1149,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1149,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3241,12 +3187,12 @@
       },
       "condition": "new",
       "current": {
-        "price": 486,
-        "at": "2026-12-01T14:56:30.379Z"
+        "price": 544.99,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
-        "price": 486,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 544.99,
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 486,
@@ -3262,12 +3208,12 @@
       },
       "condition": "new",
       "current": {
-        "price": 517.99,
-        "at": "2026-12-01T14:56:30.379Z"
+        "price": 659,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
-        "price": 517.99,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 659,
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 517.99,
@@ -3283,12 +3229,12 @@
       },
       "condition": "new",
       "current": {
-        "price": 879,
-        "at": "2026-12-01T14:56:30.379Z"
+        "price": 967.49,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
-        "price": 879,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 967.49,
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 879,
@@ -3305,15 +3251,15 @@
       "condition": "new",
       "current": {
         "price": 599,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 599,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 599,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3325,19 +3271,19 @@
       },
       "condition": "new",
       "current": {
-        "price": 599,
-        "at": "2026-12-01T14:56:30.379Z"
+        "price": 499.17,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 599,
-        "at": "2026-12-01T14:29:30.036Z"
-      },
-      "lowest": {
-        "price": 599,
         "at": "2026-12-01T14:56:30.379Z"
       },
-      "direction": "same",
-      "change": 0
+      "lowest": {
+        "price": 499.17,
+        "at": "2026-12-01T15:13:04.494Z"
+      },
+      "direction": "down",
+      "change": -99.83
     },
     {
       "phone": {
@@ -3347,15 +3293,15 @@
       "condition": "new",
       "current": {
         "price": 769,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 769,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 769,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3368,15 +3314,15 @@
       "condition": "new",
       "current": {
         "price": 999,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 999,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 999,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3389,15 +3335,15 @@
       "condition": "new",
       "current": {
         "price": 899,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 899,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 899,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3410,15 +3356,15 @@
       "condition": "new",
       "current": {
         "price": 1199,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1199,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
-        "price": 1082.12,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 1199,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3431,15 +3377,15 @@
       "condition": "new",
       "current": {
         "price": 1429,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1429,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1429,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3452,15 +3398,15 @@
       "condition": "new",
       "current": {
         "price": 479,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 479,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 479,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3473,15 +3419,15 @@
       "condition": "new",
       "current": {
         "price": 499,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 499,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 499,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3494,15 +3440,15 @@
       "condition": "new",
       "current": {
         "price": 899,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 899,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 899,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3515,15 +3461,15 @@
       "condition": "new",
       "current": {
         "price": 1349,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1349,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1349,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3536,15 +3482,15 @@
       "condition": "new",
       "current": {
         "price": 1099,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 1099,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 1099,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3557,15 +3503,15 @@
       "condition": "new",
       "current": {
         "price": 399,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 399,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 399,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3578,15 +3524,15 @@
       "condition": "new",
       "current": {
         "price": 499,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 499,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 499,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3599,15 +3545,15 @@
       "condition": "new",
       "current": {
         "price": 885.49,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 885.49,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
-        "price": 748,
-        "at": "2026-12-01T14:29:30.036Z"
+        "price": 885.49,
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
@@ -3620,15 +3566,15 @@
       "condition": "new",
       "current": {
         "price": 499,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "previous": {
         "price": 499,
-        "at": "2026-12-01T14:29:30.036Z"
+        "at": "2026-12-01T14:56:30.379Z"
       },
       "lowest": {
         "price": 499,
-        "at": "2026-12-01T14:56:30.379Z"
+        "at": "2026-12-01T15:13:04.494Z"
       },
       "direction": "same",
       "change": 0
