@@ -54,6 +54,15 @@ jobs:
           path: data/prices.db
           key: prices-db-${{ github.run_id }}
 
+      # A downloadable copy too (the cache cannot be downloaded): `npm run history:pull` merges it locally.
+      - name: Upload price history
+        if: github.event_name != 'push' && hashFiles('data/prices.db') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: prices-db
+          path: data/prices.db
+          retention-days: 90
+
       - name: Commit fresh prices
         if: github.event_name != 'push'
         run: |

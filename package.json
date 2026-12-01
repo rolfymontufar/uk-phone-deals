@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "scrape": "tsx src/infrastructure/cli/scrape.ts",
+    "history:pull": "tsx src/infrastructure/cli/pullHistory.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b"

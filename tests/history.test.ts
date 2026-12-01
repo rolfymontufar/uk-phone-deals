@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { DealsSnapshot, PriceObservation } from '../src/application/ports'
 import { recommendBestDeal } from '../src/application/recommendBestDeal'
@@ -136,5 +139,35 @@ describe('TrackPrices with the SQLite history', () => {
     const tracked = await new TrackPrices(new SqlitePriceHistory(':memory:')).execute(today, yesterday)
     const rec = recommendBestDeal(tracked, { ...NOBODY, budget: null, minStorageGb: 128, conditions: ['new'], priority: 'cheapest', brands: [], models: [] })!
     expect(rec.trend).toMatchObject({ direction: 'down', change: -20 })
+  })
+})
+
+describe('merging price histories', () => {
+  it('adds the checks the local history is missing, once', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'prices-'))
+    try {
+      const remotePath = join(dir, 'remote.db')
+      const remote = new SqlitePriceHistory(remotePath)
+      await remote.record(at('12-01'), [offer({ id: 'a', price: 500 })])
+      await remote.record(at('12-02'), [offer({ id: 'a', price: 480 }), offer({ id: 'b', price: 600 })])
+      remote.close()
+
+      const local = new SqlitePriceHistory(join(dir, 'local.db'))
+      await local.record(at('12-01'), [offer({ id: 'a', price: 500 })])
+      await local.record(at('11-30'), [offer({ id: 'a', price: 510 })])
+
+      expect(local.mergeFrom(remotePath)).toBe(1)
+      expect(local.mergeFrom(remotePath)).toBe(0)
+      const seen = await local.observations()
+      expect(seen.map((o) => [o.at.slice(5, 10), o.price])).toEqual([
+        ['11-30', 510],
+        ['12-01', 500],
+        ['12-02', 480],
+        ['12-02', 600],
+      ])
+      local.close()
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 })

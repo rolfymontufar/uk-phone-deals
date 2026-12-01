@@ -82,6 +82,40 @@ export class SqlitePriceHistory implements PriceHistory {
     }))
   }
 
+  /**
+   * Copies into this history every check from another prices.db that this one does not have yet
+   * (matched by timestamp), so histories from different machines can be joined. Returns the checks added.
+   */
+  mergeFrom(otherPath: string): number {
+    this.db.prepare('ATTACH DATABASE ? AS other').run(otherPath)
+    try {
+      const otherColumns = this.db.prepare('PRAGMA other.table_info(prices)').all() as Array<{ name: string }>
+      const stockKnown = otherColumns.some((c) => c.name === 'stock_known') ? 'stock_known' : '1'
+      const missing = this.db
+        .prepare('SELECT id, at FROM other.checks WHERE at NOT IN (SELECT at FROM main.checks) ORDER BY at')
+        .all() as Array<{ id: number; at: string }>
+      const addCheck = this.db.prepare('INSERT INTO main.checks (at) VALUES (?)')
+      const copyPrices = this.db.prepare(
+        `INSERT OR IGNORE INTO main.prices (check_id, offer_id, model, storage_gb, condition, retailer, price, in_stock, stock_known)
+         SELECT ?, offer_id, model, storage_gb, condition, retailer, price, in_stock, ${stockKnown} FROM other.prices WHERE check_id = ?`,
+      )
+      this.db.exec('BEGIN')
+      try {
+        for (const check of missing) {
+          const newId = Number(addCheck.run(check.at).lastInsertRowid)
+          copyPrices.run(newId, check.id)
+        }
+        this.db.exec('COMMIT')
+      } catch (error) {
+        this.db.exec('ROLLBACK')
+        throw error
+      }
+      return missing.length
+    } finally {
+      this.db.exec('DETACH DATABASE other')
+    }
+  }
+
   close(): void {
     this.db.close()
   }
