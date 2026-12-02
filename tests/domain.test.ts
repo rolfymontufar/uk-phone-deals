@@ -11,9 +11,12 @@ describe('phone parsing', () => {
     ['Samsung Galaxy S26+ 5G 12GB RAM 256GB', 's26-plus'],
     ['Galaxy S26 Ultra', 's26-ultra'],
     ['Samsung Galaxy S25 FE 5G 8GB RAM 128GB', 's25-fe'],
+    ['Samsung A576B/DS Galaxy A57 5G, Dual, 8/128 GB, Awesome Lilac', 'a57'],
+    ['Samsung Galaxy A56 5G 128GB', null],
+    ['Galaxy A37 5G 128GB | 6GB', null],
     ['Galaxy S25', 's25'],
     ['Galaxy S25 Edge', null],
-    ['Galaxy A57', null],
+    ['Galaxy A57', 'a57'],
     ['Google Pixel 11 Pro XL 5G 12GB RAM 256GB', 'pixel-11-pro-xl'],
     ['Pixel\u00a011\u00a0Pro 512\u00a0GB (unlocked)', 'pixel-11-pro'],
     ['Google Pixel 11 5G 12GB RAM 256GB', 'pixel-11'],
@@ -95,6 +98,15 @@ describe('listing rules', () => {
     ['Samsung Galaxy Ultra - Unlocked', true],
   ])('%s matches S26 Ultra 256GB: %s', (title, expected) => {
     expect(titleMatchesPhone(title, ultra)).toBe(expected)
+  })
+
+  it.each([
+    ['Samsung Galaxy A57 5G 8GB RAM 256GB - Awesome Navy', true],
+    ['Samsung Galaxy A56 5G 256GB', false], // last year's model filed under the A57
+    ['Samsung Galaxy S25 256GB', false],
+    ['Samsung Galaxy A57 5G 128GB', false],
+  ])('matches Galaxy A57 256GB titles: %s', (title, expected) => {
+    expect(titleMatchesPhone(title, { model: 'a57', storageGb: 256 })).toBe(expected)
   })
 
   it('spots contract listings', () => {

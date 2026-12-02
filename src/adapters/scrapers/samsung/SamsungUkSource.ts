@@ -9,6 +9,7 @@ export const SAMSUNG_PAGES = [
   'https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/',
   'https://www.samsung.com/uk/smartphones/galaxy-s25/buy/',
   'https://www.samsung.com/uk/smartphones/galaxy-s25-ultra/buy/',
+  'https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/',
 ]
 
 export class SamsungUkSource implements OfferSource {

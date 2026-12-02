@@ -1,4 +1,4 @@
-import type { Preferences, Priority } from '../../application/recommendBestDeal'
+import { brandModels, withBrands, type Preferences, type Priority } from '../../application/recommendBestDeal'
 import { CONDITION_LABEL } from '../../adapters/presenters/format'
 import { CONDITIONS, type Condition } from '../../domain/offer'
 import { BRAND_NAME, BRANDS, brandOf, MODEL_INFO, PHONE_MODELS, type Brand, type PhoneModel } from '../../domain/phone'
@@ -25,10 +25,11 @@ export function PreferencesForm({ value, onChange, tradeInMax }: Props) {
   const set = <K extends keyof Preferences>(key: K, v: Preferences[K]) => onChange({ ...value, [key]: v })
   const numberOrNull = (raw: string) => (raw.trim() === '' ? null : Math.max(0, Number(raw)))
   const shownBrands: readonly Brand[] = value.brands.length > 0 ? value.brands : BRANDS
-  // Dropping a brand also drops its ticked models, so no hidden choice keeps filtering.
+  // Both brands on is stored as [] ("no brand filter"); the last brand on cannot be switched off.
   const toggleBrand = (brand: Brand) => {
-    const brands = toggle(value.brands, brand)
-    onChange({ ...value, brands, models: value.models.filter((m) => brands.length === 0 || brands.includes(brandOf(m))) })
+    const next = toggle(shownBrands, brand)
+    if (next.length === 0) return
+    onChange(withBrands(value, next.length === BRANDS.length ? [] : next))
   }
 
   return (
@@ -90,13 +91,17 @@ export function PreferencesForm({ value, onChange, tradeInMax }: Props) {
       </fieldset>
 
       <fieldset>
-        <legend>
-          Marca <span className="legend-hint">sin marcar, valen las dos</span>
-        </legend>
+        <legend>Marca</legend>
         <div className="chips">
           {BRANDS.map((b) => (
             <label key={b} className="chip">
-              <input type="checkbox" checked={value.brands.includes(b)} onChange={() => toggleBrand(b)} />
+              <input
+                type="checkbox"
+                checked={shownBrands.includes(b)}
+                disabled={shownBrands.length === 1 && shownBrands[0] === b}
+                title={shownBrands.length === 1 && shownBrands[0] === b ? 'Deja al menos una marca' : undefined}
+                onChange={() => toggleBrand(b)}
+              />
               <span>{BRAND_NAME[b]}</span>
             </label>
           ))}
@@ -104,9 +109,14 @@ export function PreferencesForm({ value, onChange, tradeInMax }: Props) {
       </fieldset>
 
       <fieldset>
-        <legend>
-          Modelos <span className="legend-hint">sin marcar, valen todos</span>
-        </legend>
+        <legend className="sr-only">Modelos</legend>
+        {/* Visible title and actions in one row; the legend above names the group for screen readers. */}
+        <div className="fieldset-head">
+          <span className="fieldset-title" aria-hidden="true">
+            Modelos
+          </span>
+          <ModelActions value={value} onChange={onChange} />
+        </div>
         {shownBrands.map((b) => (
           <div key={b} className="chip-group">
             {shownBrands.length > 1 && <span className="chip-group-label">{BRAND_NAME[b]}</span>}
@@ -171,5 +181,21 @@ export function PreferencesForm({ value, onChange, tradeInMax }: Props) {
         </div>
       </fieldset>
     </form>
+  )
+}
+
+/** "Todos" ticks every model of the chosen brands, "Limpiar" unticks them all. Shared with the offers table. */
+function ModelActions({ value, onChange }: { value: Pick<Preferences, 'brands' | 'models'>; onChange: (next: Preferences) => void }) {
+  const all = brandModels(value.brands)
+  const ticked = all.filter((m) => value.models.includes(m)).length
+  return (
+    <span className="model-actions">
+      <button type="button" className="text-button" disabled={ticked === all.length} onClick={() => onChange({ ...(value as Preferences), models: all })}>
+        Todos
+      </button>
+      <button type="button" className="text-button" disabled={ticked === 0} onClick={() => onChange({ ...(value as Preferences), models: [] })}>
+        Limpiar
+      </button>
+    </span>
   )
 }

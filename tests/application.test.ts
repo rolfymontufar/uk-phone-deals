@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 import { CollectOffers } from '../src/application/collectOffers'
 import { compareOffers } from '../src/application/compareOffers'
 import type { OfferSource, StockCheck, StockChecker } from '../src/application/ports'
-import { modelsFor, recommendBestDeal, type Preferences } from '../src/application/recommendBestDeal'
+import { PHONE_MODELS } from '../src/domain/phone'
+import { brandModels, modelsFor, recommendBestDeal, withBrands, type Preferences } from '../src/application/recommendBestDeal'
 import { NOBODY, offer, snapshot } from './helpers'
 
 const clock = { now: () => new Date('2026-11-30T12:00:00.000Z') }
@@ -192,6 +193,10 @@ describe('compareOffers', () => {
     expect(compareOffers(data, { ...all, conditions: ['new'], models: ['s25'] }, NOBODY).map((o) => o.id)).toEqual(['amazon', 'samsung'])
   })
 
+  it('leaves out sizes under the buyer\'s minimum storage', () => {
+    expect(compareOffers(data, { ...all, minStorageGb: 256 }, NOBODY).map((o) => o.id)).toEqual(['s26'])
+  })
+
   it('sorts by most expensive and by biggest saving', () => {
     expect(compareOffers(data, all, NOBODY, 'priciest').map((o) => o.id)).toEqual(['s26', 'samsung', 'amazon', 'refurb'])
     const ids = compareOffers(data, { ...all, conditions: ['new'] }, { ...NOBODY, tradeInValue: 250 }, 'saving').map((o) => o.id)
@@ -221,7 +226,7 @@ describe('recommendBestDeal', () => {
     conditions: ['new', 'refurbished'],
     priority: 'cheapest',
     brands: [],
-    models: [],
+    models: PHONE_MODELS,
   }
 
   it('picks the best risk-adjusted deal and explains why', () => {
@@ -288,6 +293,24 @@ describe('recommendBestDeal', () => {
   it('finds nothing when the picked models do not belong to the chosen brand', () => {
     expect(modelsFor({ brands: ['google'], models: ['s25'] })).toEqual([])
     expect(recommendBestDeal(data, { ...prefs, brands: ['google'], models: ['s25'] })).toBeNull()
+  })
+
+  it('drops picked models of brands no longer chosen when the brand changes', () => {
+    expect(withBrands({ brands: [], models: ['s25', 'pixel-10'] }, ['google'])).toEqual({ brands: ['google'], models: ['pixel-10'] })
+  })
+
+  it('ticks every model of a brand that comes back into view, keeping the picks already made', () => {
+    const back = withBrands({ brands: ['google'], models: ['pixel-10'] }, [])
+    expect(back.models).toEqual([...brandModels(['samsung']), 'pixel-10'])
+  })
+
+  it('never leaves nothing ticked after a brand switch', () => {
+    expect(withBrands({ brands: [], models: ['a57'] }, ['google']).models).toEqual(brandModels(['google']))
+  })
+
+  it('matches nothing when no model is ticked', () => {
+    expect(modelsFor({ brands: [], models: [] })).toEqual([])
+    expect(recommendBestDeal(data, { ...prefs, models: [] })).toBeNull()
   })
 
   it('reassures when a high-street shop sells it directly', () => {

@@ -4,6 +4,8 @@
  * One family (Archivo) with its width axis doing the expressive work: prices run wide and heavy.
  */
 :root {
+  /* Price-chart line: checked with the dataviz palette validator against each surface. */
+  --chart-line: #2d4fb0;
   --canvas: #edeff3;
   --surface: #ffffff;
   --surface-2: #f5f6f9;
@@ -46,6 +48,7 @@
     --icy-soft: #1d2a52;
     --mint-ink: #5fe0ae;
     --coral: #ff8a7a;
+    --chart-line: #5e97e0;
     --focus: #8aa6ff;
     color-scheme: dark;
   }
@@ -279,6 +282,52 @@ legend,
   margin-bottom: 10px;
   font-weight: 700;
   font-size: 0.95rem;
+}
+
+/* A group title with small actions on the right ("Todos", "Limpiar"). */
+.fieldset-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.fieldset-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.model-actions {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.text-button {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--focus);
+  cursor: pointer;
+}
+
+.text-button:hover:not(:disabled) {
+  background: var(--icy-soft);
+}
+
+.text-button:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.text-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
 }
 
 .legend-hint {
@@ -526,6 +575,10 @@ select {
   height: 6px;
   border-radius: 50%;
   background: var(--mint);
+}
+
+.chip input:disabled + span {
+  cursor: default;
 }
 
 .chip input:focus-visible + span {
@@ -1088,12 +1141,83 @@ select {
   padding: 0;
 }
 
-.change {
+/* Past five rows the list scrolls; the edge with more rows fades out. */
+.changes-col ul.is-scrollable {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  margin: 0 -10px;
+  padding: 0 10px;
+  --fade-start: #000;
+  --fade-end: #000;
+  mask-image: linear-gradient(to bottom, var(--fade-start), #000 2rem, #000 calc(100% - 3rem), var(--fade-end));
+}
+
+.changes-col ul[data-more-start] {
+  --fade-start: transparent;
+}
+
+.changes-col ul[data-more-end] {
+  --fade-end: transparent;
+}
+
+.changes-col ul.is-scrollable:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-md);
+}
+
+.change-link {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 12px 0;
+  padding: 12px 10px;
+  margin: 0 -10px;
+  border-radius: var(--r-md);
+  color: inherit;
+  text-decoration: none;
+}
+
+.change-link .change-phone {
+  flex: 1;
+}
+
+button.change-link {
+  width: calc(100% + 20px);
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button.change-link:hover {
+  background: var(--surface-2);
+}
+
+button.change-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* The arrow says "opens the shop"; it brightens when the row is hovered. */
+.change-go {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.15s ease, transform 0.15s ease;
+}
+
+button.change-link:hover .change-go {
+  stroke: var(--ink);
+  transform: translate(1px, -1px);
 }
 
 .change + .change {
@@ -1199,11 +1323,7 @@ select {
 }
 
 .model-tabs-scroll {
-  display: flex;
-  gap: 4px;
   padding: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -1211,8 +1331,40 @@ select {
   max-width: 100%;
 }
 
-.model-tabs-scroll::-webkit-scrollbar {
+/* The scroller sits inside the pill so the fade never eats the pill's border. */
+.scroll-fade {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  --fade-start: #000;
+  --fade-end: #000;
+  mask-image: linear-gradient(to right, var(--fade-start), #000 2.5rem, #000 calc(100% - 2.5rem), var(--fade-end));
+}
+
+.scroll-fade[data-more-start] {
+  --fade-start: transparent;
+}
+
+.scroll-fade[data-more-end] {
+  --fade-end: transparent;
+}
+
+.scroll-fade::-webkit-scrollbar {
   display: none;
+}
+
+/* With room to spare, show every model at once: tabs wrap instead of hiding behind a scroll. */
+@media (min-width: 641px) {
+  .model-tabs-scroll {
+    border-radius: 24px;
+  }
+  .scroll-fade {
+    flex-wrap: wrap;
+    overflow: visible;
+    mask-image: none;
+  }
 }
 
 .model-tabs span {
@@ -1252,7 +1404,7 @@ select {
 
 .filters {
   display: grid;
-  grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) 1fr;
+  grid-template-columns: repeat(3, minmax(0, 13rem)) 1fr;
   align-items: end;
   gap: 16px;
 }
@@ -1273,105 +1425,10 @@ select {
   color: var(--ink);
 }
 
-/* Sort bar: pill options with an icon each, sitting right above the table. */
-.sort-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin: 20px 0 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.sort-label {
-  float: left;
-  padding: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
+.sort-hint {
+  margin: 10px 0 0;
   color: var(--muted);
-}
-
-.sort-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.sort-options label {
-  position: relative;
-}
-
-.sort-options input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.sort-options span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px 8px 11px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 0.925rem;
-  white-space: nowrap;
-  color: var(--muted);
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.sort-options svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.sort-options span:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.sort-options input:checked + span {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--on-navy);
-  font-weight: 650;
-}
-
-.sort-options input:checked + span svg {
-  stroke: var(--mint);
-}
-
-.sort-options input:focus-visible + span {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .sort-options input:checked + span {
-    background: var(--icy);
-    border-color: var(--icy);
-    color: #141b3c;
-  }
-  :root:not([data-theme='light']) .sort-options input:checked + span svg {
-    stroke: #141b3c;
-  }
+  font-size: 0.85rem;
 }
 
 .sort-arrow {
@@ -1671,7 +1728,7 @@ td small {
     order: -1;
   }
   .filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .count {
     grid-column: 1 / -1;
@@ -1721,6 +1778,9 @@ td small {
   .filters {
     grid-template-columns: 1fr 1fr;
   }
+  .field-sort {
+    grid-column: 1 / -1;
+  }
   .changes,
   .compare,
   .tips {
@@ -1744,16 +1804,16 @@ td small {
     border-radius: 0;
     overflow: visible;
   }
-  table,
-  tbody,
-  td {
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap td {
     display: block;
   }
-  thead {
+  .table-wrap thead {
     display: none;
   }
   /* Compact offer card: what and how much on top, where and how below. */
-  tbody tr {
+  .table-wrap tbody tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -1769,10 +1829,10 @@ td small {
     margin-bottom: 10px;
     padding: 14px 16px;
   }
-  tbody tr:hover {
+  .table-wrap tbody tr:hover {
     background: var(--surface);
   }
-  td {
+  .table-wrap td {
     border: 0;
     padding: 0;
   }
@@ -1830,6 +1890,13 @@ td small {
   .cell-phone strong {
     white-space: nowrap;
   }
+  /* On cards the winner's mint edge belongs to the card, not to its first cell. */
+  tbody tr.is-top {
+    box-shadow: inset 4px 0 0 var(--mint);
+  }
+  tbody tr.is-top td:first-child {
+    box-shadow: none;
+  }
   .listing-title {
     max-width: 100%;
   }
@@ -1845,4 +1912,251 @@ td small {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ───────── Price history dialog ───────── */
+.history-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgb(5 8 25 / 0.35);
+}
+
+.history-dialog::backdrop {
+  background: rgb(8 11 30 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.history-body {
+  padding: 22px 24px 24px;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.history-head h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+}
+
+.history-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.history-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.history-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.history-close:hover {
+  border-color: var(--line-strong);
+}
+
+.history-close:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.history-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 18px 0 8px;
+}
+
+.history-stats dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.history-stats dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+}
+
+.history-stats dd small {
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-variation-settings: 'wdth' 100;
+  color: var(--muted);
+}
+
+.history-stats dd.is-down {
+  color: var(--mint-ink);
+}
+
+.history-stats dd.is-up {
+  color: var(--coral);
+}
+
+.history-empty {
+  margin: 16px 0;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.history-chart {
+  position: relative;
+  margin: 4px -8px 0;
+}
+
+.history-chart svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.chart-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart-tick {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-area {
+  fill: var(--chart-line);
+  opacity: 0.1;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--chart-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-dot {
+  fill: var(--chart-line);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.chart-crosshair {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.chart-end-label {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chart-hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.chart-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  display: grid;
+  gap: 1px;
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow: 0 6px 18px rgb(5 8 25 / 0.2);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tip.is-below {
+  transform: translate(-50%, 14px);
+}
+
+.chart-tip span,
+.chart-tip small {
+  color: var(--muted);
+}
+
+.chart-tip strong {
+  font-size: 0.95rem;
+}
+
+.history-table {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.history-table summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.history-table table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+  padding: 6px 0;
+  background: none;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.history-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.history-table tbody tr:hover {
+  background: none;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.history-table .num {
+  text-align: right;
+}
+
+.history-go {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+  text-decoration: none;
 }

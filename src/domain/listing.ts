@@ -17,7 +17,8 @@ export function isContractListing(title: string, retailer: string): boolean {
  * or storage size is rejected; a title that names none of them is given the benefit of the doubt.
  */
 export function titleMatchesPhone(title: string, phone: PhoneSpec): boolean {
-  const generation = /\bS(\d{2})\b/i.exec(title.replace(/galaxy\s*/i, ''))
+  // "S25" or "A56": the number must match the phone's own (s25 -> 25, a57 -> 57).
+  const generation = /\b[SA](\d{2})\b/i.exec(title.replace(/galaxy\s*/i, ''))
   if (generation && phone.model.slice(1, 3) !== generation[1]) return false
   const model = parseModel(title)
   if (model && model !== phone.model) return false

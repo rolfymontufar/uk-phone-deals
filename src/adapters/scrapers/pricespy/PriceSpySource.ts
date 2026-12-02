@@ -17,6 +17,9 @@ export const PRICESPY_PRODUCTS: ReadonlyArray<{ phone: PhoneSpec; id: number }> 
   { phone: { model: 's25', storageGb: 128 }, id: 14386013 },
   { phone: { model: 's25', storageGb: 256 }, id: 14386066 },
   { phone: { model: 's25-fe', storageGb: 128 }, id: 15177851 },
+  // The 6GB RAM 128GB page (16169311) has no shops; Samsung sells that one, PriceSpy's shops the 8GB.
+  { phone: { model: 'a57', storageGb: 128 }, id: 16169312 },
+  { phone: { model: 'a57', storageGb: 256 }, id: 16169313 },
   { phone: { model: 'pixel-11-pro-xl', storageGb: 256 }, id: 16929173 },
   { phone: { model: 'pixel-11-pro-xl', storageGb: 512 }, id: 16929172 },
   { phone: { model: 'pixel-11-pro', storageGb: 256 }, id: 16929158 },

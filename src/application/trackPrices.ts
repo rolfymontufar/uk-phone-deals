@@ -1,6 +1,6 @@
 import type { Offer } from '../domain/offer'
 import { phoneKey } from '../domain/phone'
-import { trendDirection, type PricePoint, type PriceTrend } from '../domain/priceTrend'
+import { mergeDailyHistory, trendDirection, type PricePoint, type PriceTrend } from '../domain/priceTrend'
 import type { DealsSnapshot, PriceHistory, PriceObservation } from './ports'
 
 /**
@@ -20,8 +20,29 @@ export class TrackPrices {
       await this.history.record(previous.generatedAt, freshOffers(previous))
     }
     await this.history.record(snapshot.generatedAt, freshOffers(snapshot))
-    return { ...snapshot, priceTrends: trendsAt(snapshot.generatedAt, await this.history.observations()) }
+    const trends = trendsAt(snapshot.generatedAt, await this.history.observations())
+    return { ...snapshot, priceTrends: withSharedHistory(trends, previous, snapshot.generatedAt) }
   }
+}
+
+const trendKey = (t: PriceTrend) => `${phoneKey(t.phone)}|${t.condition}`
+
+/**
+ * Adds the days the previous deals.json charted but this machine's database never saw. The
+ * GitHub run and a local run each keep their own database; deals.json travels between them
+ * through git, so with this both charts end up with every day either of them checked.
+ */
+export function withSharedHistory(trends: readonly PriceTrend[], previous: DealsSnapshot | null, currentAt: string): PriceTrend[] {
+  const from = new Date(new Date(currentAt).getTime() - HISTORY_DAYS * 86_400_000).toISOString()
+  const before = new Map((previous?.priceTrends ?? []).map((t) => [trendKey(t), t.history ?? []]))
+  return trends.map((t) => {
+    // Today's point is always this run's own check.
+    const shared = (before.get(trendKey(t)) ?? []).filter((p) => p.at >= from && p.at.slice(0, 10) < currentAt.slice(0, 10))
+    if (shared.length === 0) return t
+    const history = mergeDailyHistory(shared, t.history ?? [])
+    const low = history.reduce((l, p) => (p.price < l.price ? p : l), t.lowest)
+    return { ...t, history, lowest: low }
+  })
 }
 
 /** Offers a source actually returned in this run; ones carried over after a failure keep their old dates. */
@@ -82,7 +103,32 @@ export function trendsAt(currentAt: string, observations: readonly PriceObservat
       lowest: { price: lowest.price, at: lowest.at },
       direction: trendDirection(current.price, previous?.price ?? null),
       change: previous ? Math.round((current.price - previous.price) * 100) / 100 : 0,
+      history: dailyBest(series, currentAt),
     })
   }
   return trends
+}
+
+/** How far back the price chart goes. */
+const HISTORY_DAYS = 90
+
+/** The best reliable price at the last check of each day, oldest first, up to the current check. */
+function dailyBest(series: readonly PriceObservation[], currentAt: string): PricePoint[] {
+  const from = new Date(new Date(currentAt).getTime() - HISTORY_DAYS * 86_400_000).toISOString()
+  const checks = [...new Set(series.filter((o) => o.at >= from && o.at <= currentAt && reliable(o)).map((o) => o.at))].sort()
+  const lastOfDay = new Map<string, string>()
+  for (const at of checks) lastOfDay.set(day(at), at)
+  return [...lastOfDay.values()].map((at) => cheapest(series.filter((o) => o.at === at))!)
+}
+
+/**
+ * The offer behind a trend's current price, so a price change can link to the shop selling it.
+ * Prefers the in-stock offer at exactly that price; falls back to the cheapest in-stock one.
+ */
+export function offerForTrend(offers: readonly Offer[], trend: PriceTrend): Offer | null {
+  const same = offers.filter(
+    (o) => o.inStock && o.condition === trend.condition && o.phone.model === trend.phone.model && o.phone.storageGb === trend.phone.storageGb,
+  )
+  if (same.length === 0) return null
+  return same.find((o) => Math.abs(o.price - trend.current.price) < 0.01) ?? same.reduce((low, o) => (o.price < low.price ? o : low))
 }

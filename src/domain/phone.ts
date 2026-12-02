@@ -3,7 +3,10 @@ export type Brand = (typeof BRANDS)[number]
 
 export const BRAND_NAME: Record<Brand, string> = { samsung: 'Samsung', google: 'Google Pixel' }
 
-/** The last two generations of each line we follow, newest first. Foldables are left out. */
+/**
+ * The last two generations of each flagship line, plus the top Galaxy A of the year as the
+ * mid-range pick, newest first. Foldables are left out.
+ */
 export const PHONE_MODELS = [
   's26-ultra',
   's26-plus',
@@ -13,6 +16,7 @@ export const PHONE_MODELS = [
   's25-plus',
   's25',
   's25-fe',
+  'a57',
   'pixel-11-pro-xl',
   'pixel-11-pro',
   'pixel-11',
@@ -47,6 +51,7 @@ export const MODEL_INFO: Record<PhoneModel, ModelInfo> = {
   's25-plus': { brand: 'samsung', name: 'Galaxy S25+', shortName: 'S25+', year: 2025 },
   's25': { brand: 'samsung', name: 'Galaxy S25', shortName: 'S25', year: 2025 },
   's25-fe': { brand: 'samsung', name: 'Galaxy S25 FE', shortName: 'S25 FE', year: 2025 },
+  'a57': { brand: 'samsung', name: 'Galaxy A57', shortName: 'A57', year: 2026 },
   'pixel-11-pro-xl': { brand: 'google', name: 'Pixel 11 Pro XL', shortName: 'Pixel 11 Pro XL', year: 2026 },
   'pixel-11-pro': { brand: 'google', name: 'Pixel 11 Pro', shortName: 'Pixel 11 Pro', year: 2026 },
   'pixel-11': { brand: 'google', name: 'Pixel 11', shortName: 'Pixel 11', year: 2026 },
@@ -69,10 +74,11 @@ export function phoneName(phone: PhoneSpec): string {
 
 /**
  * Recognises a tracked model inside free text such as "Samsung Galaxy S26+ 5G 12GB RAM 256GB",
- * "Galaxy S25 FE", "Google Pixel 10 Pro XL 5G" or "Pixel 10a". Models we do not follow
- * (Galaxy S Edge, Pixel Fold) return null, and so does text naming no phone at all.
+ * "Galaxy S25 FE", "Galaxy A57 5G", "Google Pixel 10 Pro XL 5G" or "Pixel 10a". Models we do not
+ * follow (Galaxy S Edge, other Galaxy A, Pixel Fold) return null, and so does text naming no phone at all.
  */
 export function parseModel(text: string): PhoneModel | null {
+  if (/galaxy\s*a57\b/i.test(text)) return 'a57'
   const galaxy = /galaxy\s*s(25|26)\s*(\+|plus|ultra|fe|edge)?/i.exec(text)
   if (galaxy) {
     const variant = (galaxy[2] ?? '').toLowerCase()

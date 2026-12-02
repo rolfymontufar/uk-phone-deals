@@ -4,8 +4,9 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { DealsSnapshot, PriceObservation } from '../src/application/ports'
 import { recommendBestDeal } from '../src/application/recommendBestDeal'
-import { TrackPrices, trendsAt } from '../src/application/trackPrices'
-import { trendDirection } from '../src/domain/priceTrend'
+import { offerForTrend, TrackPrices, trendsAt, withSharedHistory } from '../src/application/trackPrices'
+import { PHONE_MODELS } from '../src/domain/phone'
+import { chartPoints, mergeDailyHistory, trendDirection } from '../src/domain/priceTrend'
 import { SqlitePriceHistory } from '../src/infrastructure/storage/SqlitePriceHistory'
 import { NOBODY, offer, snapshot } from './helpers'
 
@@ -43,6 +44,20 @@ describe('trends from the history', () => {
   it('compares with the last check on an earlier day, not one an hour ago', () => {
     const [trend] = trendsAt(at('12-02', '18:00'), [best('11-30', 469), best('12-02', 459, '09:00'), best('12-02', 449, '18:00')])
     expect(trend).toMatchObject({ previous: { price: 469, at: at('11-30') }, direction: 'down', change: -20 })
+  })
+
+  it('charts one best price per day: the last check of the day, cheapest reliable shop, oldest first', () => {
+    const [trend] = trendsAt(at('12-02', '18:00'), [
+      best('11-30', 469),
+      best('11-30', 459, '10:00', { retailer: 'Currys' }),
+      best('11-30', 399, '10:00', { retailer: 'Amazon.co.uk', stockKnown: false }), // unconfirmed: not charted
+      best('12-02', 459, '09:00'),
+      best('12-02', 449, '18:00'),
+    ])
+    expect(trend.history).toEqual([
+      { price: 459, at: at('11-30') },
+      { price: 449, at: at('12-02', '18:00') },
+    ])
   })
 
   it('falls back to an earlier check the same day when there is no earlier day', () => {
@@ -137,7 +152,7 @@ describe('TrackPrices with the SQLite history', () => {
     const yesterday = check(at('11-30'), [offer({ id: 'ao', phone: fe, retailer: 'ao.com', price: 469 })])
     const today = check(at('12-01'), [offer({ id: 'ao', phone: fe, retailer: 'ao.com', price: 449 })])
     const tracked = await new TrackPrices(new SqlitePriceHistory(':memory:')).execute(today, yesterday)
-    const rec = recommendBestDeal(tracked, { ...NOBODY, budget: null, minStorageGb: 128, conditions: ['new'], priority: 'cheapest', brands: [], models: [] })!
+    const rec = recommendBestDeal(tracked, { ...NOBODY, budget: null, minStorageGb: 128, conditions: ['new'], priority: 'cheapest', brands: [], models: PHONE_MODELS })!
     expect(rec.trend).toMatchObject({ direction: 'down', change: -20 })
   })
 })
@@ -169,5 +184,80 @@ describe('merging price histories', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
+  })
+})
+
+describe('offerForTrend', () => {
+  const trend = {
+    phone: { model: 's25', storageGb: 128 },
+    condition: 'new',
+    current: { price: 480, at: at('12-02') },
+    previous: { price: 520, at: at('12-01') },
+    lowest: { price: 480, at: at('12-02') },
+    direction: 'down',
+    change: -40,
+  } as const
+
+  it('links the in-stock offer at the trend price, not a cheaper one out of stock or of another size', () => {
+    const offers = [
+      offer({ id: 'gone', price: 450, inStock: false }),
+      offer({ id: 'big', price: 400, phone: { model: 's25', storageGb: 256 } }),
+      offer({ id: 'refurb', price: 380, condition: 'refurbished' }),
+      offer({ id: 'pricier', price: 499 }),
+      offer({ id: 'match', price: 480 }),
+    ]
+    expect(offerForTrend(offers, trend)?.id).toBe('match')
+  })
+
+  it('falls back to the cheapest in-stock offer, and to nothing when none is on sale', () => {
+    expect(offerForTrend([offer({ id: 'a', price: 499 }), offer({ id: 'b', price: 489 })], trend)?.id).toBe('b')
+    expect(offerForTrend([offer({ inStock: false })], trend)).toBeNull()
+  })
+})
+
+describe('chartPoints', () => {
+  const base = {
+    phone: { model: 'pixel-10a', storageGb: 128 },
+    condition: 'new',
+    current: { price: 429, at: at('12-02') },
+    previous: { price: 399, at: at('12-01') },
+    lowest: { price: 399, at: at('12-01') },
+    direction: 'up',
+    change: 30,
+  } as const
+
+  it('draws the previous and current price when the snapshot has no history yet', () => {
+    expect(chartPoints(base)).toEqual([base.previous, base.current])
+    expect(chartPoints({ ...base, history: [base.current] })).toEqual([base.previous, base.current])
+  })
+
+  it('uses the daily history when there is one, and a single point for a phone seen once', () => {
+    const history = [{ price: 450, at: at('11-30') }, base.previous, base.current]
+    expect(chartPoints({ ...base, history })).toBe(history)
+    expect(chartPoints({ ...base, previous: null, direction: 'new', change: 0 })).toEqual([base.current])
+  })
+})
+
+describe('sharing chart days between the GitHub and the local scraper', () => {
+  const p = (day: string, price: number, time?: string) => ({ price, at: at(day, time) })
+
+  it('joins both histories by day, keeping the later check of a shared day', () => {
+    const github = [p('11-28', 520, '06:00'), p('11-30', 500, '06:00')]
+    const local = [p('11-30', 489, '18:00'), p('12-01', 479)]
+    expect(mergeDailyHistory(github, local)).toEqual([p('11-28', 520, '06:00'), p('11-30', 489, '18:00'), p('12-01', 479)])
+  })
+
+  it('adds the days only the previous deals.json had, but never replaces this run\'s own today', () => {
+    const now = at('12-02', '15:00')
+    const [trend] = trendsAt(now, [
+      { at: at('12-01'), model: 's25', storageGb: 128, condition: 'new', retailer: 'Argos', price: 520, inStock: true, stockKnown: true },
+      { at: now, model: 's25', storageGb: 128, condition: 'new', retailer: 'Argos', price: 510, inStock: true, stockKnown: true },
+    ])
+    const previous = snapshot([])
+    const fromGithub = { ...previous, priceTrends: [{ ...trend, history: [p('11-29', 480, '06:00'), p('12-02', 999, '06:00')] }] }
+    const [merged] = withSharedHistory([trend], fromGithub, now)
+    expect(merged.history).toEqual([p('11-29', 480, '06:00'), p('12-01', 520), { price: 510, at: now }])
+    expect(merged.lowest).toEqual(p('11-29', 480, '06:00'))
+    expect(withSharedHistory([trend], null, now)).toEqual([trend])
   })
 })

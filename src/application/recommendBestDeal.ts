@@ -16,14 +16,30 @@ export interface Preferences extends BuyerContext {
   readonly priority: Priority
   /** Empty means both brands. */
   readonly brands: readonly Brand[]
-  /** Empty means any model of the chosen brands. */
+  /** The ticked models, exactly: every model ticked is "all", none ticked matches nothing. */
   readonly models: readonly PhoneModel[]
 }
 
-/** The models a buyer is open to: their picks, limited to the brands they chose. */
+/** Every model of the chosen brands (both brands when none is chosen), in display order. */
+export function brandModels(brands: readonly Brand[]): PhoneModel[] {
+  return PHONE_MODELS.filter((m) => brands.length === 0 || brands.includes(brandOf(m)))
+}
+
+/** The models a buyer is open to: their ticks, limited to the brands they chose. */
 export function modelsFor(prefs: Pick<Preferences, 'brands' | 'models'>): PhoneModel[] {
-  const base = prefs.models.length > 0 ? prefs.models : PHONE_MODELS
-  return base.filter((m) => prefs.brands.length === 0 || prefs.brands.includes(brandOf(m)))
+  return prefs.models.filter((m) => prefs.brands.length === 0 || prefs.brands.includes(brandOf(m)))
+}
+
+/**
+ * Changes the brands. Models of a brand dropped are unticked, so no hidden tick keeps filtering;
+ * a brand that comes into view arrives with all its models ticked, as if seen for the first time.
+ * A switch never leaves nothing ticked: picking a brand none of whose models were ticked ticks them all.
+ */
+export function withBrands<P extends Pick<Preferences, 'brands' | 'models'>>(prefs: P, brands: readonly Brand[]): P {
+  const before = new Set(brandModels(prefs.brands))
+  const after = brandModels(brands)
+  const models = after.filter((m) => !before.has(m) || prefs.models.includes(m))
+  return { ...prefs, brands, models: models.length > 0 ? models : after }
 }
 
 /** One line of "why this deal": reassurance, or something to check before paying. */
@@ -63,6 +79,8 @@ const CAMERA_RANK: Record<PhoneModel, number> = {
   's26-fe': 4,
   'pixel-10a': 4,
   's25-fe': 5,
+  // No telephoto: a macro lens instead, so it sits below every FE and "a".
+  'a57': 6,
 }
 
 /**
@@ -78,13 +96,13 @@ export function recommendBestDeal(snapshot: DealsSnapshot, prefs: Preferences): 
     {
       models,
       storageGb: null,
+      minStorageGb: prefs.minStorageGb,
       conditions: prefs.conditions,
       inStockOnly: true,
     },
     prefs,
     'score',
   )
-    .filter((o) => o.storageGb >= prefs.minStorageGb)
     .filter((o) => prefs.budget === null || o.effective <= prefs.budget)
 
   if (candidates.length === 0) return null

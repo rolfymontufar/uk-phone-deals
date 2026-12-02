@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { recommendBestDeal, type Preferences } from '../application/recommendBestDeal'
+import { brandModels, modelsFor, recommendBestDeal, type Preferences } from '../application/recommendBestDeal'
+import { PHONE_MODELS } from '../domain/phone'
 import type { DealsSnapshot, SnapshotReader } from '../application/ports'
 import { ageInDays, formatDate, formatGBP } from '../adapters/presenters/format'
 import { DealTicket } from './components/DealTicket'
@@ -15,7 +16,7 @@ const DEFAULT_PREFS: Preferences = {
   conditions: ['new', 'refurbished'],
   priority: 'cheapest',
   brands: [],
-  models: [],
+  models: PHONE_MODELS,
   tradeInValue: null,
   countCashback: true,
   usePaymentOffers: true,
@@ -42,7 +43,7 @@ export function App({ reader }: { reader: SnapshotReader }) {
         <div className="intro">
           <h1>¿Dónde sale más barato tu Samsung o tu Pixel?</h1>
           <p className="lede">
-            Comparamos los Samsung Galaxy S26 y S25 y los Google Pixel 11 y 10 libres en las webs de Samsung y Google y en las grandes tiendas
+            Comparamos los Samsung Galaxy S26, S25 y A57 y los Google Pixel 11 y 10 libres en las webs de Samsung y Google y en las grandes tiendas
             británicas: Amazon, Argos, Currys, John Lewis, Very y AO. Dinos qué te importa y te decimos cuál comprar.
           </p>
         </div>
@@ -102,8 +103,8 @@ function Deals({ snapshot }: { snapshot: DealsSnapshot }) {
         </div>
       </section>
 
-      <PriceChanges trends={snapshot.priceTrends} />
-      <OfferTable snapshot={snapshot} buyer={prefs} />
+      <PriceChanges trends={snapshot.priceTrends} offers={snapshot.offers} />
+      <OfferTable snapshot={snapshot} prefs={prefs} onChange={setPrefs} />
       <Tips />
 
       <footer className="sources">
@@ -128,7 +129,14 @@ function Deals({ snapshot }: { snapshot: DealsSnapshot }) {
 function NoMatch({ snapshot, prefs, onChange }: { snapshot: DealsSnapshot; prefs: Preferences; onChange: (next: Preferences) => void }) {
   const withoutBudget = prefs.budget !== null ? recommendBestDeal(snapshot, { ...prefs, budget: null }) : null
   const neededBudget = withoutBudget ? Math.ceil(withoutBudget.best.effective / 10) * 10 : null
-  const relaxed = prefs.conditions.length === 0 ? { ...prefs, conditions: ['new', 'refurbished'] as const } : prefs.models.length > 0 ? { ...prefs, models: [] } : null
+  const picked = modelsFor(prefs).length
+  const allModels = brandModels(prefs.brands)
+  const relaxed =
+    prefs.conditions.length === 0
+      ? { ...prefs, conditions: ['new', 'refurbished'] as const }
+      : picked < allModels.length
+        ? { ...prefs, models: allModels }
+        : null
 
   return (
     <div className="deal deal-empty" aria-live="polite">
@@ -144,7 +152,13 @@ function NoMatch({ snapshot, prefs, onChange }: { snapshot: DealsSnapshot; prefs
         </>
       ) : relaxed ? (
         <>
-          <p>{prefs.conditions.length === 0 ? 'Marca al menos un estado del móvil.' : 'Ningún modelo marcado tiene ofertas con estos filtros.'}</p>
+          <p>
+            {prefs.conditions.length === 0
+              ? 'Marca al menos un estado del móvil.'
+              : picked === 0
+                ? 'No hay ningún modelo marcado.'
+                : 'Ningún modelo marcado tiene ofertas con estos filtros.'}
+          </p>
           <button type="button" className="button button-primary" onClick={() => onChange(relaxed)}>
             {prefs.conditions.length === 0 ? 'Ver nuevos y reacondicionados' : 'Ver todos los modelos'}
           </button>

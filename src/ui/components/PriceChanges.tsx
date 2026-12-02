@@ -1,9 +1,13 @@
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { offerForTrend } from '../../application/trackPrices'
 import { CONDITION_LABEL, formatGBP, whenText } from '../../adapters/presenters/format'
+import type { Offer } from '../../domain/offer'
 import { phoneName } from '../../domain/phone'
 import type { PriceTrend } from '../../domain/priceTrend'
+import { PriceHistoryDialog } from './PriceHistoryDialog'
 
 /** What got cheaper or dearer since the previous check: the answer to "should I buy now?". */
-export function PriceChanges({ trends }: { trends: readonly PriceTrend[] | undefined }) {
+export function PriceChanges({ trends, offers }: { trends: readonly PriceTrend[] | undefined; offers: readonly Offer[] }) {
   const compared = (trends ?? []).filter((t) => t.previous !== null)
   const down = compared.filter((t) => t.direction === 'down').sort((a, b) => a.change - b.change)
   const up = compared.filter((t) => t.direction === 'up').sort((a, b) => b.change - a.change)
@@ -30,8 +34,8 @@ export function PriceChanges({ trends }: { trends: readonly PriceTrend[] | undef
         <p className="empty">Ningún móvil ha cambiado de precio desde {sinceText}.</p>
       ) : (
         <div className="changes-grid">
-          <ChangeList title="Más baratos" trends={down} empty="Ninguno ha bajado." />
-          <ChangeList title="Más caros" trends={up} empty="Ninguno ha subido." />
+          <ChangeList title="Más baratos" trends={down} offers={offers} empty="Ninguno ha bajado." />
+          <ChangeList title="Más caros" trends={up} offers={offers} empty="Ninguno ha subido." />
         </div>
       )}
 
@@ -40,7 +44,38 @@ export function PriceChanges({ trends }: { trends: readonly PriceTrend[] | undef
   )
 }
 
-function ChangeList({ title, trends, empty }: { title: string; trends: readonly PriceTrend[]; empty: string }) {
+/** Rows shown before the list scrolls. */
+const VISIBLE_ROWS = 5
+
+function ChangeList({ title, trends, offers, empty }: { title: string; trends: readonly PriceTrend[]; offers: readonly Offer[]; empty: string }) {
+  const list = useRef<HTMLUListElement>(null)
+  const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined)
+  const [edges, setEdges] = useState({ start: false, end: false })
+  const [open, setOpen] = useState<PriceTrend | null>(null)
+
+  const measureEdges = useCallback(() => {
+    const el = list.current
+    if (!el) return
+    const start = el.scrollTop > 1
+    const end = el.scrollTop + el.clientHeight < el.scrollHeight - 1
+    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }))
+  }, [])
+
+  // Rows wrap to different heights on small screens, so the cut-off is measured, not fixed in CSS.
+  useLayoutEffect(() => {
+    const el = list.current
+    if (!el) return
+    const fit = () => {
+      const cut = el.children[VISIBLE_ROWS] as HTMLElement | undefined
+      setMaxHeight(cut ? cut.offsetTop - (el.children[0] as HTMLElement).offsetTop : undefined)
+      measureEdges()
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [trends, measureEdges])
+
   return (
     <div className="changes-col">
       <h3>
@@ -49,27 +84,51 @@ function ChangeList({ title, trends, empty }: { title: string; trends: readonly 
       {trends.length === 0 ? (
         <p className="changes-empty">{empty}</p>
       ) : (
-        <ul>
-          {trends.map((t) => (
-            <li key={`${t.phone.model}-${t.phone.storageGb}-${t.condition}`} className={`change change-${t.direction}`}>
-              <span className="change-phone">
-                {phoneName(t.phone)}
-                <small>
-                  {t.condition === 'new' ? 'Nuevo' : CONDITION_LABEL[t.condition]}, antes {formatGBP(t.previous!.price)}
-                  {t.direction === 'down' && t.current.price <= t.lowest.price && ', el más bajo que hemos visto'}
-                </small>
-              </span>
-              <span className="change-price">
-                <strong>{formatGBP(t.current.price)}</strong>
-                <small>
-                  {t.change < 0 ? '−' : '+'}
-                  {formatGBP(Math.round(Math.abs(t.change)))}
-                </small>
-              </span>
-            </li>
-          ))}
+        <ul
+          ref={list}
+          className={maxHeight !== undefined ? 'is-scrollable' : undefined}
+          style={{ maxHeight }}
+          onScroll={measureEdges}
+          data-more-start={edges.start || undefined}
+          data-more-end={edges.end || undefined}
+          tabIndex={maxHeight !== undefined ? 0 : undefined}
+          aria-label={maxHeight !== undefined ? `${title}: ${trends.length} móviles, desplázate para ver todos` : undefined}
+        >
+          {trends.map((t) => {
+            const offer = offerForTrend(offers, t)
+            const body = (
+              <>
+                <span className="change-phone">
+                  {phoneName(t.phone)}
+                  <small>
+                    {t.condition === 'new' ? 'Nuevo' : CONDITION_LABEL[t.condition]}
+                    {offer && ` en ${offer.retailer}`}, antes {formatGBP(t.previous!.price)}
+                    {t.direction === 'down' && t.current.price <= t.lowest.price && ', el más bajo que hemos visto'}
+                  </small>
+                </span>
+                <span className="change-price">
+                  <strong>{formatGBP(t.current.price)}</strong>
+                  <small>
+                    {t.change < 0 ? '−' : '+'}
+                    {formatGBP(Math.round(Math.abs(t.change)))}
+                  </small>
+                </span>
+                <svg className="change-go" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M3 16h14M4 12l4-4 3 3 5-6" />
+                </svg>
+              </>
+            )
+            return (
+              <li key={`${t.phone.model}-${t.phone.storageGb}-${t.condition}`} className={`change change-${t.direction}`}>
+                <button type="button" className="change-link" onClick={() => setOpen(t)} aria-haspopup="dialog" title="Ver cómo ha variado el precio">
+                  {body}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
+      {open && <PriceHistoryDialog trend={open} offer={offerForTrend(offers, open)} onClose={() => setOpen(null)} />}
     </div>
   )
 }

@@ -1,92 +1,85 @@
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { compareOffers, savedAmount, type CompareFilter, type CompareSort } from '../../application/compareOffers'
 import type { DealsSnapshot } from '../../application/ports'
+import { brandModels, modelsFor, withBrands, type Preferences } from '../../application/recommendBestDeal'
 import { CONDITION_LABEL, dispatchText, formatGBP, savingText, VERDICT_LABEL } from '../../adapters/presenters/format'
-import type { BuyerContext } from '../../domain/effectivePrice'
 import { CONDITIONS, type Condition } from '../../domain/offer'
-import { BRANDS, brandOf, MODEL_INFO, PHONE_MODELS, type Brand, type PhoneModel } from '../../domain/phone'
+import { BRANDS, MODEL_INFO, type Brand, type PhoneModel } from '../../domain/phone'
 import { isAmazon } from '../../domain/retailers'
 
 const PAGE = 25
+/** The smallest size any tracked phone comes in: a minimum at this size filters nothing. */
+const SMALLEST_STORAGE_GB = 128
 
-const SORTS: readonly { id: CompareSort; label: string; hint: string; icon: ReactNode }[] = [
-  {
-    id: 'effective',
-    label: 'Más barato',
-    hint: 'Precio final de menor a mayor',
-    icon: <path d="M10 4v12m0 0-5-5m5 5 5-5" />,
-  },
-  {
-    id: 'priciest',
-    label: 'Más caro',
-    hint: 'Precio final de mayor a menor',
-    icon: <path d="M10 16V4m0 0L5 9m5-5 5 5" />,
-  },
-  {
-    id: 'saving',
-    label: 'Mayor descuento',
-    hint: 'Lo que más baja sobre el precio de tienda',
-    icon: (
-      <>
-        <path d="M3 10.5V4a1 1 0 0 1 1-1h6.5l6.5 6.5-7.5 7.5L3 10.5Z" />
-        <circle cx="7" cy="7" r="1.3" />
-      </>
-    ),
-  },
-  {
-    id: 'score',
-    label: 'Mejor valor',
-    hint: 'Precio final ajustado: un reacondicionado cuenta un 3% más caro que uno nuevo',
-    icon: <path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7L10 2.8Z" />,
-  },
+const SORTS: readonly { id: CompareSort; label: string; hint: string }[] = [
+  { id: 'effective', label: 'Más barato', hint: 'Precio final de menor a mayor.' },
+  { id: 'priciest', label: 'Más caro', hint: 'Precio final de mayor a menor.' },
+  { id: 'saving', label: 'Mayor descuento', hint: 'Lo que más baja sobre el precio de tienda.' },
+  { id: 'score', label: 'Mejor valor', hint: 'Un reacondicionado cuenta un 3% más caro que uno nuevo.' },
 ]
 
-export function OfferTable({ snapshot, buyer }: { snapshot: DealsSnapshot; buyer: BuyerContext }) {
-  const [brand, setBrand] = useState<Brand | 'all'>('all')
-  const [model, setModel] = useState<PhoneModel | 'all'>('all')
-  const brandModels = useMemo(() => PHONE_MODELS.filter((m) => brand === 'all' || brandOf(m) === brand), [brand])
-  const models = useMemo<PhoneModel[]>(() => (model === 'all' ? (brand === 'all' ? [] : brandModels) : [model]), [model, brand, brandModels])
-  const [storage, setStorage] = useState<number | null>(null)
-  const [condition, setCondition] = useState<Condition | 'all'>('all')
+interface Props {
+  snapshot: DealsSnapshot
+  /** Brand, models and condition are shared with the preferences form, so both always show the same choice. */
+  prefs: Preferences
+  onChange: (next: Preferences) => void
+}
+
+export function OfferTable({ snapshot, prefs, onChange }: Props) {
+  const brand: Brand | 'all' = prefs.brands.length === 1 ? prefs.brands[0] : 'all'
+  const shownModels = brandModels(prefs.brands)
+  const models = useMemo(() => modelsFor(prefs), [prefs])
+  const condition: Condition | 'all' | 'none' = prefs.conditions.length === 0 ? 'none' : prefs.conditions.length === 1 ? prefs.conditions[0] : 'all'
+  const [storagePick, setStorage] = useState<number | null>(null)
   const [shown, setShown] = useState(PAGE)
   const [sort, setSort] = useState<CompareSort>('effective')
 
   const storages = useMemo(
     () =>
-      [...new Set(snapshot.offers.filter((o) => models.length === 0 || models.includes(o.phone.model)).map((o) => o.phone.storageGb))].sort(
-        (a, b) => a - b,
-      ),
-    [snapshot, models],
+      [
+        ...new Set(
+          snapshot.offers
+            .filter((o) => (models.length === 0 || models.includes(o.phone.model)) && o.phone.storageGb >= prefs.minStorageGb)
+            .map((o) => o.phone.storageGb),
+        ),
+      ].sort((a, b) => a - b),
+    [snapshot, models, prefs.minStorageGb],
   )
+  // A size the current models don't come in, or now under the form's minimum, falls back to "any".
+  const storage = storagePick !== null && storages.includes(storagePick) ? storagePick : null
 
   const filter: CompareFilter = {
     models,
     storageGb: storage,
-    conditions: condition === 'all' ? [] : [condition],
+    // The form's "Almacenamiento mínimo" is shared too; the select narrows to one exact size.
+    minStorageGb: prefs.minStorageGb,
+    conditions: prefs.conditions,
     inStockOnly: true,
   }
-  const rows = compareOffers(snapshot, filter, buyer, sort)
+  // No condition or no model ticked matches nothing; compareOffers would read an empty list as "any".
+  const rows = condition === 'none' || models.length === 0 ? [] : compareOffers(snapshot, filter, prefs, sort)
+  const allTicked = models.length === shownModels.length
   const prices = rows.map((r) => r.effective)
   const low = prices.length ? Math.min(...prices) : 0
   const high = prices.length ? Math.max(...prices) : 0
   const position = (n: number) => (high > low ? (n - low) / (high - low) : 0)
 
-  const pickModel = (next: PhoneModel | 'all') => {
-    setModel(next)
-    setStorage(null)
+  const update = (next: Preferences) => {
+    onChange(next)
     setShown(PAGE)
   }
-  const pickBrand = (next: Brand | 'all') => {
-    setBrand(next)
-    pickModel('all')
-  }
+  const pickBrand = (next: Brand | 'all') => update(withBrands(prefs, next === 'all' ? [] : [next]))
+  // Same ticks as the form: each tab toggles its model, "Todos" ticks them all, "Limpiar" none.
+  const toggleModel = (m: PhoneModel | 'all') =>
+    update({ ...prefs, models: m === 'all' ? shownModels : prefs.models.includes(m) ? prefs.models.filter((x) => x !== m) : [...prefs.models, m] })
+  const pickCondition = (next: Condition | 'all') => update({ ...prefs, conditions: next === 'all' ? CONDITIONS : [next] })
 
   return (
     <section className="compare" aria-labelledby="compare-title">
       <div className="section-head">
         <h2 id="compare-title">Todas las ofertas</h2>
         <p className="section-lede">
-          Precio final con los descuentos que marcaste arriba. Solo tiendas grandes que venden ellas mismas, con garantía en el Reino Unido, y móviles libres en stock: nada de marketplaces, importados ni contratos.
+          Precio final con los filtros y descuentos que marcaste arriba. Solo tiendas grandes que venden ellas mismas, con garantía en el Reino Unido, y móviles libres en stock: nada de marketplaces, importados ni contratos.
         </p>
       </div>
 
@@ -105,22 +98,35 @@ export function OfferTable({ snapshot, buyer }: { snapshot: DealsSnapshot; buyer
 
         <fieldset className="model-tabs">
           <legend className="sr-only">Modelo</legend>
-          <div className="model-tabs-scroll">
-            {(['all', ...brandModels] as const).map((m) => (
+          <ScrollFade className="model-tabs-scroll" watch={brand}>
+            {(['all', ...shownModels] as const).map((m) => (
               <label key={m}>
-                <input type="radio" name="compare-model" checked={model === m} onChange={() => pickModel(m)} />
+                <input
+                  type="checkbox"
+                  checked={m === 'all' ? allTicked : prefs.models.includes(m)}
+                  onChange={() => toggleModel(m)}
+                />
                 <span>{m === 'all' ? 'Todos' : MODEL_INFO[m].shortName}</span>
               </label>
             ))}
-          </div>
+          </ScrollFade>
         </fieldset>
+        <button type="button" className="text-button model-clear" disabled={models.length === 0} onClick={() => update({ ...prefs, models: [] })}>
+          Limpiar modelos
+        </button>
       </div>
 
       <div className="filters">
         <label className="field">
           <span className="field-label">Almacenamiento</span>
-          <select value={storage ?? ''} onChange={(e) => setStorage(e.target.value ? Number(e.target.value) : null)}>
-            <option value="">Cualquiera</option>
+          <select
+            value={storage ?? ''}
+            onChange={(e) => {
+              setStorage(e.target.value ? Number(e.target.value) : null)
+              setShown(PAGE)
+            }}
+          >
+            <option value="">{prefs.minStorageGb > SMALLEST_STORAGE_GB ? `Desde ${prefs.minStorageGb} GB` : 'Cualquiera'}</option>
             {storages.map((gb) => (
               <option key={gb} value={gb}>
                 {gb >= 1024 ? '1 TB' : `${gb} GB`}
@@ -130,11 +136,33 @@ export function OfferTable({ snapshot, buyer }: { snapshot: DealsSnapshot; buyer
         </label>
         <label className="field">
           <span className="field-label">Estado</span>
-          <select value={condition} onChange={(e) => setCondition(e.target.value as Condition | 'all')}>
+          <select value={condition} onChange={(e) => pickCondition(e.target.value as Condition | 'all')}>
+            {condition === 'none' && (
+              <option value="none" disabled>
+                Ninguno
+              </option>
+            )}
             <option value="all">Todos</option>
             {CONDITIONS.map((c) => (
               <option key={c} value={c}>
                 {CONDITION_LABEL[c]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field field-sort">
+          <span className="field-label">Ordenar por</span>
+          <select
+            value={sort}
+            onChange={(e) => {
+              setSort(e.target.value as CompareSort)
+              setShown(PAGE)
+            }}
+            aria-describedby="sort-hint"
+          >
+            {SORTS.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.label}
               </option>
             ))}
           </select>
@@ -149,34 +177,14 @@ export function OfferTable({ snapshot, buyer }: { snapshot: DealsSnapshot; buyer
           )}
         </p>
       </div>
-
-      <fieldset className="sort-bar">
-        <legend className="sort-label">Ordenar por</legend>
-        <div className="sort-options">
-          {SORTS.map((o) => (
-            <label key={o.id} title={o.hint}>
-              <input
-                type="radio"
-                name="compare-sort"
-                checked={sort === o.id}
-                onChange={() => {
-                  setSort(o.id)
-                  setShown(PAGE)
-                }}
-              />
-              <span>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  {o.icon}
-                </svg>
-                {o.label}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <p id="sort-hint" className="sort-hint">
+        Ordenado por {SORTS.find((o) => o.id === sort)!.label.toLowerCase()}: {SORTS.find((o) => o.id === sort)!.hint.replace(/^./, (c) => c.toLowerCase())}
+      </p>
 
       {rows.length === 0 ? (
-        <p className="empty">No hay ofertas en stock con estos filtros. Prueba con otro almacenamiento o estado.</p>
+        <p className="empty">
+          {models.length === 0 ? 'No hay ningún modelo marcado. Marca alguno o pulsa "Todos".' : 'No hay ofertas en stock con estos filtros. Prueba con otro almacenamiento o estado.'}
+        </p>
       ) : (
         <div className="table-wrap">
           <table>
@@ -252,5 +260,37 @@ export function OfferTable({ snapshot, buyer }: { snapshot: DealsSnapshot; buyer
         </button>
       )}
     </section>
+  )
+}
+
+/**
+ * A pill-shaped horizontal scroller that fades the edge where more items hide, so a tab cut by
+ * the edge reads as "scroll for more" rather than as a layout bug.
+ */
+function ScrollFade({ className, watch, children }: { className: string; watch: unknown; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = useState({ start: false, end: false })
+  const measure = useCallback(() => {
+    const el = ref.current
+    if (!el) return
+    const start = el.scrollLeft > 1
+    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
+    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }))
+  }, [])
+  useEffect(() => {
+    measure()
+    const el = ref.current
+    if (!el) return
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [measure, watch])
+
+  return (
+    <div className={className}>
+      <div ref={ref} className="scroll-fade" data-more-start={edges.start || undefined} data-more-end={edges.end || undefined} onScroll={measure}>
+        {children}
+      </div>
+    </div>
   )
 }
