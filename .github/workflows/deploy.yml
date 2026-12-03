@@ -8,7 +8,7 @@ on:
   schedule:
     # 06:17 UTC: 06:17 in the UK in winter (GMT), 07:17 in summer (BST). Off the hour on purpose:
     # GitHub delays or drops scheduled runs when load peaks, and :00 is the busiest minute.
-    - cron: '17 6 * * *'
+    - cron: '55 9 * * *'
   workflow_dispatch:
 
 permissions:
