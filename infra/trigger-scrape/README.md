@@ -22,3 +22,13 @@ EventBridge Scheduler (06:17 Europe/London) → Lambda `uk-phone-deals-trigger-s
    ```
 
 Test it by hand: `aws lambda invoke --profile personal-account --region eu-west-2 --function-name uk-phone-deals-trigger-scrape /dev/stdout`
+
+## GitHub's own schedule
+
+`deploy.yml` keeps its `schedule` cron and `schedule-probe.yml` runs every 5 minutes, both on purpose, to see the day GitHub starts firing schedules for this repo. Check with:
+
+```sh
+gh run list --event schedule --limit 5
+```
+
+The first run listed is the day it got fixed. Then delete `schedule-probe.yml` and keep only one daily trigger (this AWS one or the GitHub cron), or the scrape runs twice each morning.

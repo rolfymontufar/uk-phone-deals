@@ -1,4 +1,6 @@
-# Temporary: checks whether GitHub fires scheduled workflows in this repo at all. Delete once it does.
+# Temporary: checks whether GitHub fires scheduled workflows in this repo at all.
+# NOTE (2026-12-03): added at 10:21 UTC, 0 scheduled runs so far. Kept on purpose to record the day
+# GitHub fixes it: its first run in Actions (filter by event "schedule") is that day. Delete it after.
 name: Schedule probe
 
 on:

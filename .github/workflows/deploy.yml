@@ -8,6 +8,10 @@ on:
   schedule:
     # 06:17 UTC: 06:17 in the UK in winter (GMT), 07:17 in summer (BST). Off the hour on purpose:
     # GitHub delays or drops scheduled runs when load peaks, and :00 is the busiest minute.
+    # NOTE (2026-12-03): GitHub has never fired this schedule since the repo was created (2026-12-01),
+    # a known bug with new repos. AWS now starts the scrape every day (infra/trigger-scrape/).
+    # Kept on purpose to see the day GitHub starts firing it; until then expect 0 "schedule" runs.
+    # Once it fires, the scrape runs twice that morning: remove this cron or the AWS schedule then.
     - cron: '17 6 * * *'
   workflow_dispatch:
 
