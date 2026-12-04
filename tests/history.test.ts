@@ -6,7 +6,7 @@ import type { DealsSnapshot, PriceObservation } from '../src/application/ports'
 import { recommendBestDeal } from '../src/application/recommendBestDeal'
 import { offerForTrend, TrackPrices, trendsAt, withSharedHistory } from '../src/application/trackPrices'
 import { PHONE_MODELS } from '../src/domain/phone'
-import { chartPoints, mergeDailyHistory, trendDirection } from '../src/domain/priceTrend'
+import { chartPoints, mergeDailyHistory, recentDrop, trendDirection } from '../src/domain/priceTrend'
 import { SqlitePriceHistory } from '../src/infrastructure/storage/SqlitePriceHistory'
 import { NOBODY, offer, snapshot } from './helpers'
 
@@ -259,5 +259,40 @@ describe('sharing chart days between the GitHub and the local scraper', () => {
     expect(merged.history).toEqual([p('11-29', 480, '06:00'), p('12-01', 520), { price: 510, at: now }])
     expect(merged.lowest).toEqual(p('11-29', 480, '06:00'))
     expect(withSharedHistory([trend], null, now)).toEqual([trend])
+  })
+})
+
+describe('recentDrop', () => {
+  const p = (day: string, price: number) => ({ price, at: at(day) })
+  const holding = (history: { price: number; at: string }[]) => {
+    const current = history.at(-1)!
+    const previous = history.at(-2)!
+    return {
+      phone: { model: 'pixel-10', storageGb: 128 },
+      condition: 'new',
+      current,
+      previous,
+      lowest: current,
+      direction: trendDirection(current.price, previous.price),
+      change: current.price - previous.price,
+      history,
+    } as const
+  }
+
+  it('keeps showing a drop from an earlier day while the price holds', () => {
+    const trend = holding([p('12-01', 479), p('12-02', 399), p('12-03', 399), p('12-04', 399)])
+    expect(recentDrop(trend)).toEqual({ from: 479, at: at('12-02'), change: -80 })
+  })
+
+  it('ignores pennies either side of the held price', () => {
+    const trend = holding([p('12-01', 479), p('12-02', 399), p('12-03', 399.5), p('12-04', 399)])
+    expect(recentDrop(trend)?.from).toBe(479)
+  })
+
+  it('shows nothing when the last move was a rise, the drop is too old, or the phone moved today', () => {
+    expect(recentDrop(holding([p('12-01', 479), p('12-02', 399), p('12-03', 449), p('12-04', 449)]))).toBeNull()
+    expect(recentDrop(holding([p('11-20', 479), p('11-21', 399), p('12-03', 399), p('12-04', 399)]))).toBeNull()
+    expect(recentDrop(holding([p('12-02', 479), p('12-03', 479), p('12-04', 399)]))).toBeNull()
+    expect(recentDrop(holding([p('12-02', 399), p('12-03', 399), p('12-04', 399)]))).toBeNull()
   })
 })

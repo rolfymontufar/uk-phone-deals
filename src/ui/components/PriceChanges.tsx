@@ -3,15 +3,23 @@ import { offerForTrend } from '../../application/trackPrices'
 import { CONDITION_LABEL, formatGBP, whenText } from '../../adapters/presenters/format'
 import type { Offer } from '../../domain/offer'
 import { phoneName } from '../../domain/phone'
-import type { PriceTrend } from '../../domain/priceTrend'
+import { recentDrop, RECENT_DROP_DAYS, type PriceTrend } from '../../domain/priceTrend'
 import { PriceHistoryDialog } from './PriceHistoryDialog'
 
 /** What got cheaper or dearer since the previous check: the answer to "should I buy now?". */
 export function PriceChanges({ trends, offers }: { trends: readonly PriceTrend[] | undefined; offers: readonly Offer[] }) {
   const compared = (trends ?? []).filter((t) => t.previous !== null)
-  const down = compared.filter((t) => t.direction === 'down').sort((a, b) => a.change - b.change)
-  const up = compared.filter((t) => t.direction === 'up').sort((a, b) => b.change - a.change)
-  const unchanged = compared.length - down.length - up.length
+  const down = compared.filter((t) => t.direction === 'down').sort((a, b) => a.change - b.change).map(todaysMove)
+  const up = compared.filter((t) => t.direction === 'up').sort((a, b) => b.change - a.change).map(todaysMove)
+  const stillDown = compared
+    .flatMap((t): ChangeRow[] => {
+      const drop = recentDrop(t)
+      return drop ? [{ trend: t, before: drop.from, change: drop.change, direction: 'down', droppedAt: drop.at }] : []
+    })
+    .sort((a, b) => a.change - b.change)
+  const unchanged = compared.length - down.length - up.length - stillDown.length
+  // With recent drops listed above, the rest are "more" that stay the same.
+  const more = stillDown.length > 0 ? ' más' : ''
   const since = compared.map((t) => t.previous!.at).sort().at(-1)
   const now = compared[0]?.current.at ?? ''
   const sinceText = since ? whenText(since, now) : ''
@@ -34,20 +42,48 @@ export function PriceChanges({ trends, offers }: { trends: readonly PriceTrend[]
         <p className="empty">Ningún móvil ha cambiado de precio desde {sinceText}.</p>
       ) : (
         <div className="changes-grid">
-          <ChangeList title="Más baratos" trends={down} offers={offers} empty="Ninguno ha bajado." />
-          <ChangeList title="Más caros" trends={up} offers={offers} empty="Ninguno ha subido." />
+          <ChangeList title="Más baratos" rows={down} offers={offers} empty="Ninguno ha bajado." />
+          <ChangeList title="Más caros" rows={up} offers={offers} empty="Ninguno ha subido." />
         </div>
       )}
 
-      {since && unchanged > 0 && <p className="changes-note">{unchanged === 1 ? '1 móvil sigue igual.' : `${unchanged} móviles siguen igual.`}</p>}
+      {since && stillDown.length > 0 && (
+        <div className="changes-recent">
+          <ChangeList
+            title="Bajaron estos días y siguen igual"
+            hint={`Bajadas de los últimos ${RECENT_DROP_DAYS} días que hoy mantienen el precio.`}
+            rows={stillDown}
+            offers={offers}
+            empty=""
+          />
+        </div>
+      )}
+
+      {since && unchanged > 0 && (
+        <p className="changes-note">
+          {unchanged === 1 ? `1 móvil${more} sigue igual.` : `${unchanged} móviles${more} siguen igual.`}
+        </p>
+      )}
     </section>
   )
 }
 
+/** One line of a list: the price it moved from, by how much, and, for an earlier drop, when. */
+interface ChangeRow {
+  readonly trend: PriceTrend
+  readonly before: number
+  readonly change: number
+  readonly direction: 'down' | 'up'
+  /** Set for a drop on an earlier day that still holds. */
+  readonly droppedAt?: string
+}
+
+const todaysMove = (t: PriceTrend): ChangeRow => ({ trend: t, before: t.previous!.price, change: t.change, direction: t.direction as 'down' | 'up' })
+
 /** Rows shown before the list scrolls. */
 const VISIBLE_ROWS = 5
 
-function ChangeList({ title, trends, offers, empty }: { title: string; trends: readonly PriceTrend[]; offers: readonly Offer[]; empty: string }) {
+function ChangeList({ title, hint, rows, offers, empty }: { title: string; hint?: string; rows: readonly ChangeRow[]; offers: readonly Offer[]; empty: string }) {
   const list = useRef<HTMLUListElement>(null)
   const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined)
   const [edges, setEdges] = useState({ start: false, end: false })
@@ -74,14 +110,15 @@ function ChangeList({ title, trends, offers, empty }: { title: string; trends: r
     const observer = new ResizeObserver(fit)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [trends, measureEdges])
+  }, [rows, measureEdges])
 
   return (
     <div className="changes-col">
       <h3>
-        {title} <span className="changes-count">{trends.length}</span>
+        {title} <span className="changes-count">{rows.length}</span>
       </h3>
-      {trends.length === 0 ? (
+      {hint && <p className="changes-hint">{hint}</p>}
+      {rows.length === 0 ? (
         <p className="changes-empty">{empty}</p>
       ) : (
         <ul
@@ -92,9 +129,9 @@ function ChangeList({ title, trends, offers, empty }: { title: string; trends: r
           data-more-start={edges.start || undefined}
           data-more-end={edges.end || undefined}
           tabIndex={maxHeight !== undefined ? 0 : undefined}
-          aria-label={maxHeight !== undefined ? `${title}: ${trends.length} móviles, desplázate para ver todos` : undefined}
+          aria-label={maxHeight !== undefined ? `${title}: ${rows.length} móviles, desplázate para ver todos` : undefined}
         >
-          {trends.map((t) => {
+          {rows.map(({ trend: t, before, change, direction, droppedAt }) => {
             const offer = offerForTrend(offers, t)
             const body = (
               <>
@@ -102,15 +139,17 @@ function ChangeList({ title, trends, offers, empty }: { title: string; trends: r
                   {phoneName(t.phone)}
                   <small>
                     {t.condition === 'new' ? 'Nuevo' : CONDITION_LABEL[t.condition]}
-                    {offer && ` en ${offer.retailer}`}, antes {formatGBP(t.previous!.price)}
-                    {t.direction === 'down' && t.current.price <= t.lowest.price && ', el más bajo que hemos visto'}
+                    {offer && ` en ${offer.retailer}`}
+                    {droppedAt ? `, bajó ${whenText(droppedAt, t.current.at)} desde ` : ', antes '}
+                    {formatGBP(before)}
+                    {direction === 'down' && t.current.price <= t.lowest.price && ', el más bajo que hemos visto'}
                   </small>
                 </span>
                 <span className="change-price">
                   <strong>{formatGBP(t.current.price)}</strong>
                   <small>
-                    {t.change < 0 ? '−' : '+'}
-                    {formatGBP(Math.round(Math.abs(t.change)))}
+                    {change < 0 ? '−' : '+'}
+                    {formatGBP(Math.round(Math.abs(change)))}
                   </small>
                 </span>
                 <svg className="change-go" viewBox="0 0 20 20" aria-hidden="true">
@@ -119,7 +158,7 @@ function ChangeList({ title, trends, offers, empty }: { title: string; trends: r
               </>
             )
             return (
-              <li key={`${t.phone.model}-${t.phone.storageGb}-${t.condition}`} className={`change change-${t.direction}`}>
+              <li key={`${t.phone.model}-${t.phone.storageGb}-${t.condition}`} className={`change change-${direction}`}>
                 <button type="button" className="change-link" onClick={() => setOpen(t)} aria-haspopup="dialog" title="Ver cómo ha variado el precio">
                   {body}
                 </button>

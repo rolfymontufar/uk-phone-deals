@@ -61,3 +61,41 @@ export function mergeDailyHistory(a: readonly PricePoint[], b: readonly PricePoi
   }
   return [...byDay.values()].sort((x, y) => x.at.localeCompare(y.at))
 }
+
+/** How long, in days, a drop keeps showing after the day it happened. */
+export const RECENT_DROP_DAYS = 7
+
+/** A drop on an earlier day that the price still holds today. */
+export interface RecentDrop {
+  /** Best price the day before the drop. */
+  readonly from: number
+  /** The first check at the lower price. */
+  readonly at: string
+  /** Today's price minus `from`, in pounds (negative). */
+  readonly change: number
+}
+
+const DAY_MS = 86_400_000
+const daysBetween = (from: string, to: string) => Math.round((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / DAY_MS)
+
+/**
+ * A price that went down on an earlier day and has stayed there since, so a drop is not
+ * forgotten the day after it happened. Only for phones that did not move since the previous
+ * check: today's moves are already in the down and up lists. Looks at the last move in the
+ * daily history: a later rise, or a drop older than `days`, means nothing to show.
+ */
+export function recentDrop(trend: PriceTrend, days = RECENT_DROP_DAYS): RecentDrop | null {
+  if (trend.direction !== 'same') return null
+  const points = chartPoints(trend)
+  for (let i = points.length - 1; i > 0; i--) {
+    const move = trendDirection(points[i].price, points[i - 1].price)
+    if (move === 'same') continue
+    const dropped = move === 'down' && daysBetween(points[i].at, trend.current.at) <= days
+    // Moves under £1 a day are noise, but they must not add up to a different price.
+    const held = trendDirection(trend.current.price, points[i].price) === 'same'
+    if (!dropped || !held) return null
+    const from = points[i - 1].price
+    return { from, at: points[i].at, change: Math.round((trend.current.price - from) * 100) / 100 }
+  }
+  return null
+}

@@ -1274,6 +1274,18 @@ button.change-link:hover .change-go {
   color: var(--muted);
 }
 
+/* Drops from earlier days that still hold: full width under the two lists */
+.changes-grid + .changes-recent,
+.empty + .changes-recent {
+  margin-top: 20px;
+}
+
+.changes-hint {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .changes-note {
   margin: 14px 0 0;
   color: var(--muted);
