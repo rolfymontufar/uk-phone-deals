@@ -12,6 +12,7 @@ NAME="uk-phone-deals-trigger-scrape"
 PARAM="/uk-phone-deals/github-token"
 SCHEDULE="cron(17 6 * * ? *)"
 TZ_NAME="Europe/London"
+RUNTIME="nodejs24.x"
 aws() { command aws --profile "$PROFILE" --region "$REGION" "$@"; }
 
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
@@ -44,11 +45,11 @@ ENV="Variables={REPO=rolfymontufar/uk-phone-deals,WORKFLOW=deploy.yml,REF=main,T
 if aws lambda get-function --function-name "$NAME" >/dev/null 2>&1; then
   aws lambda update-function-code --function-name "$NAME" --zip-file "fileb://$ZIP" >/dev/null
   aws lambda wait function-updated --function-name "$NAME"
-  aws lambda update-function-configuration --function-name "$NAME" --environment "$ENV" >/dev/null
+  aws lambda update-function-configuration --function-name "$NAME" --runtime "$RUNTIME" --environment "$ENV" >/dev/null
   echo "Updated Lambda $NAME"
 else
   sleep 10 # a brand-new IAM role takes a few seconds before Lambda can assume it
-  aws lambda create-function --function-name "$NAME" --runtime nodejs22.x --handler index.handler \
+  aws lambda create-function --function-name "$NAME" --runtime "$RUNTIME" --handler index.handler \
     --role "$LAMBDA_ROLE_ARN" --zip-file "fileb://$ZIP" --timeout 15 --memory-size 128 --environment "$ENV" >/dev/null
   echo "Created Lambda $NAME"
 fi
