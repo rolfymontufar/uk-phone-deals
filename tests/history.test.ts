@@ -6,7 +6,7 @@ import type { DealsSnapshot, PriceObservation } from '../src/application/ports'
 import { recommendBestDeal } from '../src/application/recommendBestDeal'
 import { offerForTrend, TrackPrices, trendsAt, withSharedHistory } from '../src/application/trackPrices'
 import { PHONE_MODELS } from '../src/domain/phone'
-import { chartPoints, mergeDailyHistory, recentDrop, trendDirection } from '../src/domain/priceTrend'
+import { atLowest, chartPoints, mergeDailyHistory, priceMoves, trendDirection } from '../src/domain/priceTrend'
 import { SqlitePriceHistory } from '../src/infrastructure/storage/SqlitePriceHistory'
 import { NOBODY, offer, snapshot } from './helpers'
 
@@ -262,7 +262,7 @@ describe('sharing chart days between the GitHub and the local scraper', () => {
   })
 })
 
-describe('recentDrop', () => {
+describe('priceMoves', () => {
   const p = (day: string, price: number) => ({ price, at: at(day) })
   const holding = (history: { price: number; at: string }[]) => {
     const current = history.at(-1)!
@@ -272,27 +272,30 @@ describe('recentDrop', () => {
       condition: 'new',
       current,
       previous,
-      lowest: current,
+      lowest: history.reduce((l, x) => (x.price < l.price ? x : l)),
       direction: trendDirection(current.price, previous.price),
       change: current.price - previous.price,
       history,
     } as const
   }
 
-  it('keeps showing a drop from an earlier day while the price holds', () => {
-    const trend = holding([p('12-01', 479), p('12-02', 399), p('12-03', 399), p('12-04', 399)])
-    expect(recentDrop(trend)).toEqual({ from: 479, at: at('12-02'), change: -80 })
+  it('counts every drop and rise since the first saved day, and compares with the first price', () => {
+    const trend = holding([p('11-20', 479), p('11-21', 399), p('12-01', 449), p('12-03', 429), p('12-04', 429)])
+    expect(priceMoves(trend)).toEqual({ first: p('11-20', 479), change: -50, downs: 2, ups: 1 })
   })
 
-  it('ignores pennies either side of the held price', () => {
-    const trend = holding([p('12-01', 479), p('12-02', 399), p('12-03', 399.5), p('12-04', 399)])
-    expect(recentDrop(trend)?.from).toBe(479)
+  it('keeps a drop that came back up', () => {
+    const trend = holding([p('12-01', 479), p('12-02', 399), p('12-03', 479), p('12-04', 479)])
+    expect(priceMoves(trend)).toMatchObject({ change: 0, downs: 1, ups: 1 })
   })
 
-  it('shows nothing when the last move was a rise, the drop is too old, or the phone moved today', () => {
-    expect(recentDrop(holding([p('12-01', 479), p('12-02', 399), p('12-03', 449), p('12-04', 449)]))).toBeNull()
-    expect(recentDrop(holding([p('11-20', 479), p('11-21', 399), p('12-03', 399), p('12-04', 399)]))).toBeNull()
-    expect(recentDrop(holding([p('12-02', 479), p('12-03', 479), p('12-04', 399)]))).toBeNull()
-    expect(recentDrop(holding([p('12-02', 399), p('12-03', 399), p('12-04', 399)]))).toBeNull()
+  it('ignores pennies, and phones that never moved or moved today', () => {
+    expect(priceMoves(holding([p('12-01', 399), p('12-02', 399.5), p('12-03', 399)]))).toBeNull()
+    expect(priceMoves(holding([p('12-02', 479), p('12-03', 479), p('12-04', 399)]))).toBeNull()
+  })
+
+  it('knows when today is the lowest price seen, give or take pennies', () => {
+    expect(atLowest(holding([p('12-01', 479), p('12-02', 399), p('12-03', 399.5), p('12-04', 399.5)]))).toBe(true)
+    expect(atLowest(holding([p('12-01', 479), p('12-02', 399), p('12-03', 429), p('12-04', 429)]))).toBe(false)
   })
 })
