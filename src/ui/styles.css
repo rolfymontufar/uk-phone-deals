@@ -1269,15 +1269,30 @@ button.change-link:hover .change-go {
   color: var(--coral);
 }
 
+.change-same .change-price small {
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  color: var(--muted);
+}
+
 .changes-empty {
   margin: 4px 0 14px;
   color: var(--muted);
 }
 
-/* Drops from earlier days that still hold: full width under the two lists */
+/* Moves on earlier days since we started: full width under the two lists */
 .changes-grid + .changes-recent,
 .empty + .changes-recent {
   margin-top: 20px;
+}
+
+.changes-recent-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.changes-recent > .changes-hint {
+  margin-bottom: 14px;
 }
 
 .changes-hint {
