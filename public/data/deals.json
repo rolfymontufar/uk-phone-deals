@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-13T06:20:22.960Z",
+  "generatedAt": "2026-12-13T21:43:31.370Z",
   "sources": [
     {
       "id": "samsung-uk",
       "name": "Samsung UK",
       "ok": true,
-      "fetchedAt": "2026-12-13T06:18:22.853Z",
+      "fetchedAt": "2026-12-13T21:41:33.331Z",
       "offerCount": 14
     },
     {
       "id": "samsung-renewed",
       "name": "Samsung Certified Re-Newed",
       "ok": true,
-      "fetchedAt": "2026-12-13T06:18:58.215Z",
+      "fetchedAt": "2026-12-13T21:42:06.868Z",
       "offerCount": 7
     },
     {
       "id": "google-store",
       "name": "Google Store UK",
       "ok": true,
-      "fetchedAt": "2026-12-13T06:19:10.576Z",
+      "fetchedAt": "2026-12-13T21:42:19.388Z",
       "offerCount": 19
     },
     {
@@ -45,7 +45,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 512GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:11.036Z",
+      "scrapedAt": "2026-12-13T21:41:21.155Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -72,7 +72,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-certified-re-newed-sm5s942bzvheub/",
       "title": "Galaxy S26 512GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-13T06:18:58.215Z",
+      "scrapedAt": "2026-12-13T21:42:06.867Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s942bzvheub/gallery/uk-galaxy-s26-s942-606194-sm5s942bzvheub-thumb-554576050",
@@ -92,7 +92,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 256GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:11.036Z",
+      "scrapedAt": "2026-12-13T21:41:21.155Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -119,7 +119,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-cobalt-violet-256gb-certified-re-newed-sm5s942bzvgeub/",
       "title": "Galaxy S26 256GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-13T06:18:58.215Z",
+      "scrapedAt": "2026-12-13T21:42:06.867Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s942bzvgeub/gallery/uk-galaxy-s26-s942-606194-sm5s942bzvgeub-thumb-554576031",
@@ -268,7 +268,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26+ 512GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:11.036Z",
+      "scrapedAt": "2026-12-13T21:41:21.155Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -295,7 +295,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-plus-cobalt-violet-512gb-certified-re-newed-sm5s947bzvgeub/",
       "title": "Galaxy S26+ 512GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-13T06:18:58.215Z",
+      "scrapedAt": "2026-12-13T21:42:06.867Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s947bzvgeub/gallery/uk-galaxy-s26-plus-s947-sm5s947bzvgeub-thumb-554575271",
@@ -315,7 +315,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26+ 256GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:11.036Z",
+      "scrapedAt": "2026-12-13T21:41:21.155Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -342,7 +342,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-plus-black-256gb-certified-re-newed-sm5s947bzkdeub/",
       "title": "Galaxy S26+ 256GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-13T06:18:58.215Z",
+      "scrapedAt": "2026-12-13T21:42:06.867Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s947bzkdeub/gallery/uk-galaxy-s26-plus-s947-sm5s947bzkdeub-thumb-554575214",
@@ -459,7 +459,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 FE 128 GB | 8 GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:11.036Z",
+      "scrapedAt": "2026-12-13T21:41:21.155Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -578,7 +578,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 FE 256 GB | 8 GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:11.036Z",
+      "scrapedAt": "2026-12-13T21:41:21.155Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -601,7 +601,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26/buy/",
       "title": "Galaxy S26 FE 512 GB | 8 GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:11.036Z",
+      "scrapedAt": "2026-12-13T21:41:21.155Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -624,7 +624,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
       "title": "Galaxy S26 Ultra 1TB | 16GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:13.854Z",
+      "scrapedAt": "2026-12-13T21:41:23.926Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -651,7 +651,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-ultra-black-1tb-certified-re-newed-sm5s948bzkheub/",
       "title": "Galaxy S26 Ultra 1TB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-13T06:18:58.215Z",
+      "scrapedAt": "2026-12-13T21:42:06.867Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s948bzkheub/gallery/uk-galaxy-s26-ultra-s948-606201-sm5s948bzkheub-thumb-554577953",
@@ -671,7 +671,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
       "title": "Galaxy S26 Ultra 512GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:13.854Z",
+      "scrapedAt": "2026-12-13T21:41:23.926Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -698,7 +698,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-512gb-certified-re-newed-sm5s948bzvgeub/",
       "title": "Galaxy S26 Ultra 512GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-13T06:18:58.215Z",
+      "scrapedAt": "2026-12-13T21:42:06.867Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s948bzvgeub/gallery/uk-galaxy-s26-ultra-s948-606201-sm5s948bzvgeub-thumb-554578027",
@@ -831,7 +831,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s26-ultra/buy/",
       "title": "Galaxy S26 Ultra 256GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:13.854Z",
+      "scrapedAt": "2026-12-13T21:41:23.926Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -858,7 +858,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-certified-re-newed-sm5s948bzkdeub/",
       "title": "Galaxy S26 Ultra 256GB Certified Re-Newed",
       "source": "samsung-renewed",
-      "scrapedAt": "2026-12-13T06:18:58.215Z",
+      "scrapedAt": "2026-12-13T21:42:06.867Z",
       "promotions": [],
       "image": {
         "url": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm5s948bzkdeub/gallery/uk-galaxy-s26-ultra-s948-606201-sm5s948bzkdeub-thumb-554577878",
@@ -1010,7 +1010,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-s25/buy/",
       "title": "Galaxy S25 128GB | 12GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:17.316Z",
+      "scrapedAt": "2026-12-13T21:41:26.885Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1107,7 +1107,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
       "title": "Galaxy A57 5G 256GB | 8GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:22.851Z",
+      "scrapedAt": "2026-12-13T21:41:33.329Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1267,7 +1267,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
       "title": "Galaxy A57 5G 512 GB | 12 GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:22.851Z",
+      "scrapedAt": "2026-12-13T21:41:33.329Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1294,7 +1294,7 @@
       "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a57-5g/buy/",
       "title": "Galaxy A57 5G 128GB | 6GB",
       "source": "samsung-uk",
-      "scrapedAt": "2026-12-13T06:18:22.851Z",
+      "scrapedAt": "2026-12-13T21:41:33.329Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1373,7 +1373,7 @@
       "url": "https://store.google.com/gb/config/pixel_11?hl=en-GB",
       "title": "Pixel 11 Obsidian 256GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:18:58.689Z",
+      "scrapedAt": "2026-12-13T21:42:07.315Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1500,7 +1500,7 @@
       "url": "https://store.google.com/gb/config/pixel_11?hl=en-GB",
       "title": "Pixel 11 Obsidian 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:18:58.689Z",
+      "scrapedAt": "2026-12-13T21:42:07.315Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1610,7 +1610,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro Canyon 256GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:01.677Z",
+      "scrapedAt": "2026-12-13T21:42:10.366Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1753,7 +1753,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro XL Canyon 256GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:01.677Z",
+      "scrapedAt": "2026-12-13T21:42:10.366Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1880,7 +1880,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro Canyon 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:01.677Z",
+      "scrapedAt": "2026-12-13T21:42:10.366Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -1974,7 +1974,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro XL Canyon 512GB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:01.677Z",
+      "scrapedAt": "2026-12-13T21:42:10.366Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -2084,7 +2084,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro Obsidian (matte) 1TB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:01.677Z",
+      "scrapedAt": "2026-12-13T21:42:10.366Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -2111,7 +2111,7 @@
       "url": "https://store.google.com/gb/config/pixel_11_pro?hl=en-GB",
       "title": "Pixel 11 Pro XL Obsidian (matte) 1TB (Unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:01.677Z",
+      "scrapedAt": "2026-12-13T21:42:10.366Z",
       "promotions": [
         {
           "kind": "trade-in",
@@ -2138,7 +2138,7 @@
       "url": "https://store.google.com/gb/config/pixel_10?hl=en-GB",
       "title": "Pixel 10 Obsidian 128 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:04.502Z",
+      "scrapedAt": "2026-12-13T21:42:13.235Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/H88TwgqqpXL6cKeAf5-UFSCqPFUZDS9PZ5FhpqhgHR7yPNtS8xJ-vAfMxbMOFdAp7U0JqzFQgKpckCFkQcd9AFELnabFJplXNg",
@@ -2242,7 +2242,7 @@
       "url": "https://store.google.com/gb/config/pixel_10?hl=en-GB",
       "title": "Pixel 10 Indigo 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:04.502Z",
+      "scrapedAt": "2026-12-13T21:42:13.235Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/H88TwgqqpXL6cKeAf5-UFSCqPFUZDS9PZ5FhpqhgHR7yPNtS8xJ-vAfMxbMOFdAp7U0JqzFQgKpckCFkQcd9AFELnabFJplXNg",
@@ -2310,7 +2310,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Obsidian 128 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:07.623Z",
+      "scrapedAt": "2026-12-13T21:42:16.373Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2378,7 +2378,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Moonstone 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:07.623Z",
+      "scrapedAt": "2026-12-13T21:42:16.373Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2398,7 +2398,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Moonstone 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:07.623Z",
+      "scrapedAt": "2026-12-13T21:42:16.373Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2418,7 +2418,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro Obsidian 1 TB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:07.623Z",
+      "scrapedAt": "2026-12-13T21:42:16.373Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2438,7 +2438,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro XL Obsidian 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:07.623Z",
+      "scrapedAt": "2026-12-13T21:42:16.373Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2474,7 +2474,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro XL Moonstone 512 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:07.623Z",
+      "scrapedAt": "2026-12-13T21:42:16.373Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2494,7 +2494,7 @@
       "url": "https://store.google.com/gb/config/pixel_10_pro?hl=en-GB",
       "title": "Pixel 10 Pro XL Obsidian 1 TB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:07.623Z",
+      "scrapedAt": "2026-12-13T21:42:16.373Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/TQAq9phgtDh9tHxQp6BGvZIXUZBumGaUUFIhcEA3CH6vleYALiPQVtwpbP4kJmlEjyoWC5IADli9IUWFVI_0yEPGHh6upgl_QYM",
@@ -2514,7 +2514,7 @@
       "url": "https://store.google.com/gb/config/pixel_10a?hl=en-GB",
       "title": "Pixel 10a Obsidian 128 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:10.572Z",
+      "scrapedAt": "2026-12-13T21:42:19.383Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/D5icple_N2oELSuOKPpMRDjjBJoQj2xDRJmt81rMC12JllvYHhuCPlAGcK-44QGu0XFKwbwNTcn4pRiqaFP-qZv3liRQzm7eFGg",
@@ -2599,7 +2599,7 @@
       "url": "https://store.google.com/gb/config/pixel_10a?hl=en-GB",
       "title": "Pixel 10a Obsidian 256 GB (unlocked)",
       "source": "google-store",
-      "scrapedAt": "2026-12-13T06:19:10.572Z",
+      "scrapedAt": "2026-12-13T21:42:19.383Z",
       "promotions": [],
       "image": {
         "url": "https://lh3.googleusercontent.com/D5icple_N2oELSuOKPpMRDjjBJoQj2xDRJmt81rMC12JllvYHhuCPlAGcK-44QGu0XFKwbwNTcn4pRiqaFP-qZv3liRQzm7eFGg",
@@ -3079,7 +3079,7 @@
       "condition": "new",
       "current": {
         "price": 1129,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1129,
@@ -3087,7 +3087,7 @@
       },
       "lowest": {
         "price": 1129,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3142,7 +3142,7 @@
         },
         {
           "price": 1129,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3154,7 +3154,7 @@
       "condition": "refurbished",
       "current": {
         "price": 959,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 959,
@@ -3162,7 +3162,7 @@
       },
       "lowest": {
         "price": 959,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3217,7 +3217,7 @@
         },
         {
           "price": 959,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3229,7 +3229,7 @@
       "condition": "new",
       "current": {
         "price": 959,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 959,
@@ -3292,7 +3292,7 @@
         },
         {
           "price": 959,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3304,7 +3304,7 @@
       "condition": "refurbished",
       "current": {
         "price": 809,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 809,
@@ -3312,7 +3312,7 @@
       },
       "lowest": {
         "price": 809,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3367,7 +3367,7 @@
         },
         {
           "price": 809,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3379,7 +3379,7 @@
       "condition": "new",
       "current": {
         "price": 1349,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1349,
@@ -3442,7 +3442,7 @@
         },
         {
           "price": 1349,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3454,7 +3454,7 @@
       "condition": "refurbished",
       "current": {
         "price": 1139,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1139,
@@ -3462,7 +3462,7 @@
       },
       "lowest": {
         "price": 1139,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3517,7 +3517,7 @@
         },
         {
           "price": 1139,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3529,7 +3529,7 @@
       "condition": "new",
       "current": {
         "price": 1179,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1179,
@@ -3592,7 +3592,7 @@
         },
         {
           "price": 1179,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3604,7 +3604,7 @@
       "condition": "refurbished",
       "current": {
         "price": 999,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 999,
@@ -3612,7 +3612,7 @@
       },
       "lowest": {
         "price": 999,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3667,7 +3667,7 @@
         },
         {
           "price": 999,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3679,7 +3679,7 @@
       "condition": "new",
       "current": {
         "price": 699,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 699,
@@ -3742,7 +3742,7 @@
         },
         {
           "price": 699,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3754,7 +3754,7 @@
       "condition": "new",
       "current": {
         "price": 799,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 799,
@@ -3762,7 +3762,7 @@
       },
       "lowest": {
         "price": 799,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3817,7 +3817,7 @@
         },
         {
           "price": 799,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3829,7 +3829,7 @@
       "condition": "new",
       "current": {
         "price": 949,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 949,
@@ -3837,7 +3837,7 @@
       },
       "lowest": {
         "price": 949,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3892,7 +3892,7 @@
         },
         {
           "price": 949,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3904,7 +3904,7 @@
       "condition": "new",
       "current": {
         "price": 1859,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1859,
@@ -3912,7 +3912,7 @@
       },
       "lowest": {
         "price": 1859,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -3967,7 +3967,7 @@
         },
         {
           "price": 1859,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -3979,7 +3979,7 @@
       "condition": "refurbished",
       "current": {
         "price": 1579,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1579,
@@ -3987,7 +3987,7 @@
       },
       "lowest": {
         "price": 1579,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -4042,7 +4042,7 @@
         },
         {
           "price": 1579,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4054,7 +4054,7 @@
       "condition": "new",
       "current": {
         "price": 1529,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1529,
@@ -4117,7 +4117,7 @@
         },
         {
           "price": 1529,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4129,7 +4129,7 @@
       "condition": "refurbished",
       "current": {
         "price": 1299,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1299,
@@ -4137,7 +4137,7 @@
       },
       "lowest": {
         "price": 1299,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -4192,7 +4192,7 @@
         },
         {
           "price": 1299,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4204,7 +4204,7 @@
       "condition": "new",
       "current": {
         "price": 1359,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1359,
@@ -4267,7 +4267,7 @@
         },
         {
           "price": 1359,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4279,7 +4279,7 @@
       "condition": "refurbished",
       "current": {
         "price": 1149,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1149,
@@ -4287,7 +4287,7 @@
       },
       "lowest": {
         "price": 1149,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -4342,7 +4342,7 @@
         },
         {
           "price": 1149,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4354,7 +4354,7 @@
       "condition": "new",
       "current": {
         "price": 799,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 799,
@@ -4417,7 +4417,7 @@
         },
         {
           "price": 799,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4429,7 +4429,7 @@
       "condition": "new",
       "current": {
         "price": 779,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 779,
@@ -4492,7 +4492,7 @@
         },
         {
           "price": 779,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4504,7 +4504,7 @@
       "condition": "new",
       "current": {
         "price": 899,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 899,
@@ -4567,7 +4567,7 @@
         },
         {
           "price": 899,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4579,7 +4579,7 @@
       "condition": "new",
       "current": {
         "price": 999,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 999,
@@ -4642,7 +4642,7 @@
         },
         {
           "price": 999,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4654,7 +4654,7 @@
       "condition": "new",
       "current": {
         "price": 1179,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1179,
@@ -4717,7 +4717,7 @@
         },
         {
           "price": 1179,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4729,7 +4729,7 @@
       "condition": "new",
       "current": {
         "price": 1119,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1119,
@@ -4792,7 +4792,7 @@
         },
         {
           "price": 1119,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4804,7 +4804,7 @@
       "condition": "new",
       "current": {
         "price": 1299,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1299,
@@ -4867,7 +4867,7 @@
         },
         {
           "price": 1299,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4879,7 +4879,7 @@
       "condition": "new",
       "current": {
         "price": 1349,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1349,
@@ -4887,7 +4887,7 @@
       },
       "lowest": {
         "price": 1349,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -4910,7 +4910,7 @@
         },
         {
           "price": 1349,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4922,7 +4922,7 @@
       "condition": "new",
       "current": {
         "price": 399,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 399,
@@ -4930,7 +4930,7 @@
       },
       "lowest": {
         "price": 399,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -4985,7 +4985,7 @@
         },
         {
           "price": 399,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -4997,7 +4997,7 @@
       "condition": "new",
       "current": {
         "price": 699,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 699,
@@ -5005,7 +5005,7 @@
       },
       "lowest": {
         "price": 699,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -5060,7 +5060,7 @@
         },
         {
           "price": 699,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -5072,7 +5072,7 @@
       "condition": "new",
       "current": {
         "price": 1149,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 1149,
@@ -5080,7 +5080,7 @@
       },
       "lowest": {
         "price": 1149,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -5135,7 +5135,7 @@
         },
         {
           "price": 1149,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -5147,7 +5147,7 @@
       "condition": "new",
       "current": {
         "price": 899,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 899,
@@ -5155,7 +5155,7 @@
       },
       "lowest": {
         "price": 899,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -5210,7 +5210,7 @@
         },
         {
           "price": 899,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -5222,7 +5222,7 @@
       "condition": "new",
       "current": {
         "price": 599,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 599,
@@ -5285,7 +5285,7 @@
         },
         {
           "price": 599,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -5297,7 +5297,7 @@
       "condition": "new",
       "current": {
         "price": 699,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 699,
@@ -5360,7 +5360,7 @@
         },
         {
           "price": 699,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -5372,7 +5372,7 @@
       "condition": "new",
       "current": {
         "price": 599,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 599,
@@ -5431,7 +5431,7 @@
         },
         {
           "price": 599,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -5443,7 +5443,7 @@
       "condition": "new",
       "current": {
         "price": 519,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 519,
@@ -5502,7 +5502,7 @@
         },
         {
           "price": 519,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     },
@@ -5514,7 +5514,7 @@
       "condition": "new",
       "current": {
         "price": 799,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "previous": {
         "price": 799,
@@ -5522,7 +5522,7 @@
       },
       "lowest": {
         "price": 799,
-        "at": "2026-12-13T06:20:22.960Z"
+        "at": "2026-12-13T21:43:31.370Z"
       },
       "direction": "same",
       "change": 0,
@@ -5561,7 +5561,7 @@
         },
         {
           "price": 799,
-          "at": "2026-12-13T06:20:22.960Z"
+          "at": "2026-12-13T21:43:31.370Z"
         }
       ]
     }
